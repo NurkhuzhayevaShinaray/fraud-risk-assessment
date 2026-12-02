@@ -33,6 +33,10 @@ Preliminary: Node.js + Express, PostgreSQL, Docker. Alternatives are compared in
 
 ## Setup, run and test
 To be added when runnable code is available. Copy `config/.env.example` to `.env` and fill in values.
+cd src/backend
+npm install
+cp ../../config/.env.example .env
+npm run dev
 
 ## Repository structure
 ```
@@ -46,4 +50,4 @@ config/        configuration examples
 ```
 
 ## Workflow
-One YouTrack task per work item. Branch `DIP-XX-short-name`, commit `DIP-XX: message`, merge only through a reviewed pull request.
+One YouTrack task per work item. Branch `ALQ-XX-short-name`, commit `ALQ-XX: message`, merge only through a reviewed pull request.
