@@ -1,5 +1,7 @@
 # 9. Verification and Evaluation Plan
 
+> **Implementation status (16 December 2026):** the following is a planned verification protocol, not an executed test report. The calendar schedules initial API smoke/automated tests in December, full-system startup in February, and execution of at least 20 documented test cases and usability testing with at least five users in March 2027. Model metrics and supported languages require real evaluation. The full Docker Compose environment has not been verified.
+
 ## 9.1 Scope
 
 This section describes the backend and integration tests in detail. The evaluation of the ML models is shared with the ML contributor, and the final model, languages, datasets and experimental setup are confirmed by Kissami Shakhnaz.
@@ -71,4 +73,4 @@ The rule-based baseline is supported by the literature review, which describes r
 
 ## 9.6 Test Environment and Release Criteria
 
-The test environment is Docker Compose with the backend, PostgreSQL and the ML service (or the mock service). Test data consists only of synthetic and public examples, with no real users' messages or recordings, and is kept in the repository without personal data. The prototype is ready for release when all Must requirements are verified, all documented test cases are executed with failures recorded, and known limitations (languages, formats, accuracy) are documented.
+The planned test environment is Docker Compose with the backend, PostgreSQL and the ML service (or the mock service). Test data consists only of synthetic and public examples, with no real users' messages or recordings, and is kept in the repository without personal data. The prototype is ready for release when all Must requirements are verified, all documented test cases are executed with failures recorded, and known limitations (languages, formats, accuracy) are documented.

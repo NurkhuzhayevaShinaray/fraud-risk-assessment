@@ -1,5 +1,7 @@
 # 8. UX / Prototype
 
+> **Implementation status (16 December 2026):** the Figma prototype and frontend implementation are separate artifacts. The `Saltanat` branch contains a runnable HTML/CSS/JavaScript shell, five routes and an initial Home layout; other pages and real API integration remain planned. The prototype results are simulated. Current branding, mockup fidelity and handoff must be verified under ALQ-163. No design assets are changed by this documentation update.
+
 ## User Interface and Technology Stack
 
 The Fraud Risk Assessment Web Application will consist of five main pages: Home, Fraud Checker, Results and Recommendations, Learn, and Safety Assistant. The application will allow users to submit suspicious text messages or upload audio recordings, review potential fraud indicators, and receive practical safety recommendations.
@@ -12,7 +14,7 @@ An interactive prototype of the Alay-Aq web application was developed using Figm
 
 Prototype link: [Open Prototype in Figma](https://www.figma.com/make/mAZvGzwnixFOTvGZ1eUSVO/Interactive-UX-Prototype-Build?t=zAJtllnfuonUZYQ1-20&fullscreen=1&preview-route=%2F%23%2Fassistant)
 
-The prototype illustrates text and audio submission, assessment results, educational content, and situation-specific safety recommendations. Analysis results are simulated for demonstration purposes; the backend and ML integration have not yet been implemented.
+The prototype illustrates text and audio submission, assessment results, educational content, and situation-specific safety recommendations. Analysis results are simulated for demonstration purposes; the Figma prototype is not connected to the implemented backend skeleton or an ML service.
 
 ## User Scenario Flows
 

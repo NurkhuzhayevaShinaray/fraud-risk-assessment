@@ -1,5 +1,7 @@
 # 6. Requirements Specification
 
+> **Status convention (16 December 2026):** these are target requirements and acceptance criteria. They remain unchanged by the backlog migration. Implementation and verification evidence must be recorded against the active YouTrack issues; the current backend skeleton does not satisfy the complete FR-30 health-check acceptance criterion. See the project management calendar and verification plan for planned delivery.
+
 ## 6.1 Purpose and Conventions
 
 This section defines what the system must do (functional requirements) and the qualities it must have (non-functional requirements). Each requirement has a priority and an acceptance criterion, so that every mandatory requirement can be verified.

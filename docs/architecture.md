@@ -1,5 +1,7 @@
 # 7. Architecture and Diagrams
 
+> **Implementation status (16 December 2026):** this section specifies the target architecture, not an implemented full system. The merged backend skeleton currently exposes `GET /api/health` with `{"status":"ok"}`; database and ML health checks are planned under FR-30. The shared API contract and full-system integration remain subject to verification (ALQ-161, ALQ-192). Diagram exports must be repaired and checked under ALQ-199; this update does not regenerate them.
+
 ## 7.1 Architectural Overview
 
 The application follows a client-server architecture with four runtime parts: the frontend, the backend REST API, the PostgreSQL database and a separate ML service. The backend is the only component that talks to all the others, and the frontend never calls the ML service or the database directly. For a text or audio submission, the backend validates the input, passes it to the ML service, validates the response and returns the result; an uploaded recording is kept only while it is processed. Learn, Safety Assistant and news content is read from PostgreSQL. News items are initially selected from verified sources and entered into the database, and automated collection is optional (FR-23). Invalid input, unsupported files, ML timeouts, an unavailable ML service and database errors are all returned in one error format (Section 7.6). The technology choices are justified in Section 5.
