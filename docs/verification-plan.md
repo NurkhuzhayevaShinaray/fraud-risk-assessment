@@ -1,6 +1,6 @@
 # 9. Verification and Evaluation Plan
 
-> **Implementation status (16 December 2026):** the following is a planned verification protocol, not an executed test report. The calendar schedules initial API smoke/automated tests in December, full-system startup in February, and execution of at least 20 documented test cases and usability testing with at least five users in March 2027. Model metrics and supported languages require real evaluation. The full Docker Compose environment has not been verified.
+Initial API tests are planned for December 2026, full-system startup for February 2027, and functional, usability and ML evaluation for March 2027 (at least 20 test cases and five usability participants).
 
 ## 9.1 Scope
 

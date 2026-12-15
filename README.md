@@ -12,7 +12,7 @@ Individuals in Kazakhstan who encounter suspicious messages or recordings, inclu
 
 ## Expected outcomes
 
-A functional web application with five pages: Home (fraud news and alerts), Fraud Checker (text and audio input), Results and Recommendations, Learn, and Safety Assistant. The planned system includes a REST API, PostgreSQL, text classification, speech-to-text analysis, explainable risk indicators and practical guidance. Functionality, integration, usability and ML performance will be evaluated; no model accuracy is claimed at this stage.
+A web application with five pages: Home (fraud news and alerts), Fraud Checker (text and audio input), Results and Recommendations, Learn, and Safety Assistant. The system is designed to integrate a REST API, PostgreSQL, text classification and speech-to-text analysis, with explainable risk indicators and practical guidance.
 
 ## Team
 
@@ -27,13 +27,13 @@ A functional web application with five pages: Home (fraud news and alerts), Frau
 ## Scope and status (16 December 2026)
 
 - Scope: text and uploaded prerecorded audio; no video analysis or identity verification. Risk estimates are indicative, not definitive.
-- Foundation: the saved 16 December YouTrack snapshot records ALQ-156–160 (proposal, user research, literature review, existing systems and technology comparison) and ALQ-162 (UX flows and mockups) as Done. Initial deliverables and Git history are retained; subsequent revisions are tracked separately.
+- Foundation: project proposal, user research, literature review, system and technology comparisons, and UX flows and mockups are recorded as complete (ALQ-156–160, ALQ-162).
 - Backend: the Express/TypeScript skeleton and health endpoint are merged. Configuration and common error handling are under review in [PR #2](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/pull/2).
 - Frontend: a runnable HTML/CSS/JavaScript shell with five routes and an initial Home layout exists in the `Saltanat` branch. Other pages are placeholders; verified news and real API integration remain outstanding.
-- ML: preliminary research and a data-preparation pipeline exist; [PR #3](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/pull/3) describes sample preprocessing and splits. Real datasets, trained models and validated language support are not established by that PR.
-- The complete application, Docker Compose integration and final evaluation are not yet verified as complete. Earlier contributions remain part of the project record.
+- ML: preliminary research and data preparation are available; [PR #3](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/pull/3) contains the sample preprocessing and splitting pipeline. Model training and evaluation remain in development.
+- Full application integration, Docker Compose and evaluation are planned.
 
-See the [monthly calendar and milestone plan](docs/project-management.md#104-milestones) for deadlines. The full application is planned by 13 February 2027; this is a planned milestone, not a completed delivery.
+The full application is planned by 13 February 2027. See the [project calendar](docs/project-management.md#104-milestones).
 
 ## Technology stack
 
@@ -59,7 +59,7 @@ See the [monthly calendar and milestone plan](docs/project-management.md#104-mil
 
 ## Run the available components locally
 
-Use the relevant branch for each component. The current components are not yet a complete integrated application.
+Run the available components separately.
 
 ### Backend skeleton (main)
 
@@ -86,7 +86,7 @@ Open `http://127.0.0.1:5500/`. Check navigation, mobile layout and browser conso
 
 ### Testing
 
-The commands above are smoke checks, not a completed test suite. Planned verification includes API and privacy tests, functional and integration tests, usability evaluation and held-out ML evaluation. See [verification plan](docs/verification-plan.md).
+For API, functional, integration, privacy, usability and ML evaluation, see the [verification plan](docs/verification-plan.md).
 
 ## Repository structure
 
@@ -102,4 +102,4 @@ config/        Configuration examples
 
 ## Workflow
 
-Use the current YouTrack issue ID in new commit messages and pull requests. Submit changes for review before merging into `main`. Use task branches in accordance with the project workflow; existing personal branches and historical commits/PRs are preserved. Historical issue IDs are documented in the migration table. Do not commit credentials, personal research data or real users' messages/recordings.
+Reference YouTrack issue IDs in commits and pull requests. Merge reviewed changes into `main`. Keep credentials and personal data out of Git.

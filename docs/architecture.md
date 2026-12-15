@@ -1,6 +1,6 @@
 # 7. Architecture and Diagrams
 
-> **Implementation status (16 December 2026):** this section specifies the target architecture, not an implemented full system. The merged backend skeleton currently exposes `GET /api/health` with `{"status":"ok"}`; database and ML health checks are planned under FR-30. The shared API contract and full-system integration remain subject to verification (ALQ-161, ALQ-192). Diagram exports must be repaired and checked under ALQ-199; this update does not regenerate them.
+The target architecture comprises the frontend, REST API, PostgreSQL and ML service. The backend skeleton currently exposes `GET /api/health`.
 
 ## 7.1 Architectural Overview
 

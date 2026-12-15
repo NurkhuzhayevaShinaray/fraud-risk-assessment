@@ -1,6 +1,6 @@
 # 8. UX / Prototype
 
-> **Implementation status (16 December 2026):** the Figma prototype and frontend implementation are separate artifacts. The `Saltanat` branch contains a runnable HTML/CSS/JavaScript shell, five routes and an initial Home layout; other pages and real API integration remain planned. The prototype results are simulated. Current branding, mockup fidelity and handoff must be verified under ALQ-163. No design assets are changed by this documentation update.
+The frontend foundation includes five routes and an initial Home layout. The Figma prototype illustrates the planned application workflow.
 
 ## User Interface and Technology Stack
 

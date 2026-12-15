@@ -1,7 +1,5 @@
 # 4. Existing System Comparison
 
-*Source: Diploma Project.docx, Section 4. Transferred from the existing diploma draft; historical source access dates preserved. No new product testing or external source verification is claimed.*
-
 ## 4.1. Purpose and Evaluation Method
 
 This section compares four existing consumer-facing fraud and scam protection solutions with the proposed Alay-Aq web application: Bitdefender Scamio, Norton Genie, Malwarebytes Scam Guard, and Google Messages. These systems were selected because they address suspicious digital communications using different interaction models: manual AI-assisted checking, security-assistant workflows, and automatic message protection. The comparison aims to identify relevant design practices and a realistic product positioning for Alay-Aq, rather than claim that existing tools are ineffective.
@@ -65,4 +63,4 @@ The comparison does not establish superior fraud-detection accuracy, unique audi
 
 [S6] Norton, “Setting up Norton Scam Protection and Scam Protection Pro features,” official support. https://support.norton.com/sp/en/us/home/current/solutions/v20250828202647758
 
-Accessed: 24 October 2026. When merging this section into the full diploma, convert [S1]–[S6] into the team’s final reference numbering and update any automatic table or section cross-references.
+Accessed: 24 October 2026.

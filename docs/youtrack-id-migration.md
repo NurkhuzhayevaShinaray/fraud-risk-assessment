@@ -8,23 +8,23 @@
 |---|---|---:|---|
 | V1 | ALQ-20–83 | 64 | First confirmed backlog, including foundation and later development planning. |
 | V2 | ALQ-84–146 | 63 | Intermediate calendar-aligned backlog. |
-| V3 | ALQ-147–214; restored ALQ-36 | 69 | Current backlog: 9 grouping issues, 59 work items, and the restored repository task. Count based on the saved snapshot plus the reported restoration. |
+| V3 | ALQ-147–214; restored ALQ-36 | 69 | Current backlog: 9 grouping issues, 59 work items, and the restored repository task. |
 
-ALQ-1–19 are an unverified historical ID range, not a fourth confirmed version. Their original records and purpose are unavailable.
+The original records for ALQ-1–19 are unavailable.
 
-The version labels are retrospective planning labels, not software releases. V1 and V2 issue IDs were preserved in current titles through a migration; old GitHub commits, branches and pull requests are not rewritten. The team reported the title update and restoration of ALQ-36 on 16 December. No live issue audit is implied by this document.
+V1–V3 are backlog versions. Historical IDs are retained for traceability.
 
 ## Interpretation
 
-The historical planning document records 19 planned work items. ALQ-20–39 contain 20 records including one duplicate pair, ALQ-31/32, making 19 distinct work items; the match is plausible but does not establish the contents of ALQ-1–19.
+The initial plan defined 19 work items. ALQ-20–39 contain 19 distinct items, including the duplicate pair ALQ-31/32.
 
-The table is a semantic mapping of documented work, not a one-to-one recovery of deleted issue records. Several old tasks can contribute to a current task, and one old task can map to multiple current tasks. In particular, ALQ-36 is restored as the primary repository/README task; its references on ALQ-164 and ALQ-192 are earlier partial migration links, not evidence of completed backend or Docker work. ALQ-97 and ALQ-116 are covered by the restored ALQ-36; their old records remain historical. ALQ-31 and ALQ-32 are duplicate UX records. New work should use the active issue ID. Historical references do not prove task completion.
+Mappings reflect related work and may be many-to-many. ALQ-36 was restored as the repository setup task, covering ALQ-97 and ALQ-116; ALQ-164 and ALQ-192 retain related historical references.
 
-Sources: V1 issue backup, V2 deleted-items list supplied by the team, V3 snapshot and title migration plan, and the team's report of the latest changes. The original ALQ-1–19 records are unavailable in these sources. The initial GitHub merge references DIP-1; it is not established that DIP-1 equals ALQ-1.
+Sources: V1 backup, V2 deleted-item list, and V3 snapshot (16 December 2026).
 
 ## Historical mapping: V1 → V3 and V2 → V3
 
-V1 titles match the preserved issue backup. V2 labels describe the recorded work and may be normalized rather than verbatim deleted-issue titles. The correspondences are semantic, not proof of exact issue identity or acceptance.
+V1 uses original titles; V2 uses descriptive labels. Mappings are based on work scope.
 
 | Version | Historical ID | Historical work item (V1 original / V2 descriptive label) | V3 issue(s) |
 |---|---|---|---|
@@ -158,7 +158,7 @@ V1 titles match the preserved issue backup. V2 labels describe the recorded work
 
 ## V3 — current backlog index
 
-The 68 original V3 entries below use the base titles and states from the saved 16 December 2026 snapshot (before the reported title suffix updates). The separate restored ALQ-36 row uses the team-reported state. Historical links are semantic mappings; the index is not a live tracker export. Grouping issues have no direct legacy work-item mapping.
+V3 base titles and states are recorded as of 16 December 2026, including restored ALQ-36.
 
 | V3 issue | Base title | V1 references | V2 references | Recorded state |
 |---|---|---|---|---|
@@ -236,4 +236,3 @@ The 68 original V3 entries below use the base titles and states from the saved 1
 
 - [Initial repository structure and README](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/4a882e13407b9e9e2e0a42205f9eb6f27c7aab75) — ALQ-36.
 - [Initial repository merge (DIP-1)](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/35f41303d3d8341d70fdcd4661e2b6252f74fb34) — repository history.
-- Historical commit and PR references are recorded in relevant YouTrack issues. They support specific deliverables but do not automatically close tasks.

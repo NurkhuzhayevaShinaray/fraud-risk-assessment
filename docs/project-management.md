@@ -2,15 +2,15 @@
 
 ## 10.1 Repository
 
-The project uses one [GitHub repository](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment), organised into src/ (backend, ml, frontend), docs/, diagrams/, tests/ and config/. The main branch is the reviewed baseline. New changes should reference the active YouTrack ID and be reviewed through pull requests. Task branches follow the agreed workflow; existing personal branches and historical commits and pull requests are preserved. Submission tags (pre-defense-1, pre-defense-2 and final-pre-defense) are required; their existence and target commits must be verified before they are reported as evidence. No passwords, keys or personal research data may be committed.
+The project uses one [GitHub repository](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment), organised into src/, docs/, diagrams/, tests/ and config/. The main branch contains reviewed changes. Commits and pull requests reference YouTrack issue IDs. Submission tags are `pre-defense-1`, `pre-defense-2` and `final-pre-defense`. Credentials and personal data must not be committed.
 
 ## 10.2 YouTrack
 
-The [Alay-Aq YouTrack project](https://alay-aq.youtrack.cloud) uses project key ALQ. There are three confirmed planning versions: V1 (ALQ-20–83, 64 records), V2 (ALQ-84–146, 63 records), and V3 (ALQ-147–214, plus the restored ALQ-36 repository setup task, 69 records based on the saved snapshot and reported restoration). The team reported the restoration and title updates on 16 December 2026. ALQ-1–19 are an unverified historical ID range; their purpose is unknown and they are not counted as another confirmed version. Previous IDs are recorded in current task titles and historical GitHub evidence in issue records. See [Backlog Evolution and Task Traceability](youtrack-id-migration.md) for the complete mapping and limitations.
+The [Alay-Aq YouTrack project](https://alay-aq.youtrack.cloud) uses project key ALQ. Its three planning versions are V1 (ALQ-20–83, 64 records), V2 (ALQ-84–146, 63 records), and V3 (ALQ-147–214 and restored ALQ-36, 69 records as of 16 December 2026). See the [backlog history and task mapping](youtrack-id-migration.md).
 
-The original diploma planning document describes 19 planned work items before the first pre-defense, covering proposal development, research, system and technology comparisons, requirements, architecture, UX design, evaluation planning and pre-defense preparation. The earliest confirmed set, ALQ-20–39, contains 20 records including duplicate UX records ALQ-31 and ALQ-32 (19 distinct work items); ALQ-40 is an additional ML feasibility task. This is a plausible explanation of the historical count, not proof of the identities or purpose of ALQ-1–19.
+The original plan defined 19 foundation work items covering proposal development, research, comparisons, requirements, architecture, UX, evaluation and pre-defense preparation. ALQ-20–39 contain 20 records representing 19 distinct work items (duplicate pair ALQ-31/32); ALQ-40 adds ML feasibility. The original ALQ-1–19 records are unavailable.
 
-Each actionable task should have one primary assignee, a priority, a deadline, acceptance criteria and evidence. Contributors are recorded through the issue, commits and reviewed pull requests. Task completion requires verification, not merely a historical reference.
+Each work item has an assignee, priority, deadline and acceptance criteria. Contributions are tracked in YouTrack, Git commits and pull requests.
 
 ## 10.3 Responsibilities
 
@@ -23,11 +23,11 @@ Each actionable task should have one primary assignee, a priority, a deadline, a
 
 ## 10.4 Milestones
 
-Source: *Alay-Aq Project Calendar Plan (1).docx*, aligned with the 2026–2027 academic calendar. The calendar is preliminary and subject to supervisor agreement. The dates below distinguish university windows from internal YouTrack deadlines. Planned dates and historical references are not evidence of completion.
+The preliminary project calendar is aligned with the 2026–2027 academic calendar and subject to supervisor agreement.
 
 | # | Milestone | Planned outcomes | Internal acceptance deadline / academic window | YouTrack |
 |---|---|---|---|---|
-| M1 | First pre-defense | Proposal, research, comparisons, requirements, architecture, UX, verification plan, repository and tracker | 24 Oct 2026 (calendar records the event as completed; archived evidence to be checked) | ALQ-201; remaining foundation work ALQ-36, ALQ-161, ALQ-163, ALQ-174, ALQ-193, ALQ-199, ALQ-200 |
+| M1 | First pre-defense | Proposal, research, comparisons, requirements, architecture, UX, verification plan, repository and tracker | 24 Oct 2026 | ALQ-201; remaining foundation work ALQ-36, ALQ-161, ALQ-163, ALQ-174, ALQ-193, ALQ-199, ALQ-200 |
 | M2 | Mocked ML prototype | December API prototype, database and mock service, initial tests; Home, Checker, Learn; baseline and STT experiments | 31 Dec 2026 | ALQ-202 |
 | M3 | Real ML integration | Text/audio end-to-end, secure upload, Results and Safety Assistant | 31 Jan 2027 | ALQ-203 |
 | M4 | Full application | All pages and APIs, Docker Compose and startup instructions | Internal delivery 10 Feb; acceptance by 13 Feb 2027 | ALQ-192, ALQ-204 |
@@ -49,37 +49,35 @@ Source: *Alay-Aq Project Calendar Plan (1).docx*, aligned with the 2026–2027 a
 | Apr 2027 | UI fixes/regression (24 Apr), frontend/QA/user docs (29 Apr) | Defects/performance (18 Apr), backend/deployment docs (25 Apr) | Reproducibility (16 Apr), ML chapter (25 Apr) | Release candidate and report (30 Apr) |
 | May–Jun 2027 | Final demo and supporting material | Runnable release and deployment checks | Evaluation evidence and limitations | Thesis/presentation (16 May), runnable submission (23 May), pre-defense (24–29 May), defense window (31 May–30 Jun) |
 
-Internal dates are taken from the saved V3 YouTrack issue snapshot on 16 December 2026, before the reported title updates and restoration of ALQ-36. The updated ALQ-36 deadline and any subsequent task changes must be verified in the live tracker. The tracker is the operational source for individual deadlines; do not infer actual completion from this table.
+Internal deadlines follow the V3 YouTrack plan as of 16 December 2026.
 
-### Calendar constraints and November carry-over
+### Calendar constraints and schedule adjustments
 
 - Exam periods: 16–28 Nov 2026 and 15–27 Feb 2027.
 - Industrial internship: 9 Mar–1 May 2027; testing and evaluation run alongside it.
 - Pre-diploma internship: 3–29 May 2027.
 - Final pre-defense: 24–29 May 2027; diploma defense: 31 May–30 Jun 2027.
-- The original calendar schedules the v1 JSON contract, PostgreSQL schema, mock ML service and initial language feasibility in November; the saved tracker has December deadlines for ALQ-161, ALQ-166, ALQ-167 and ALQ-175. Revised deadlines do not change the dates of earlier contributions or invalidate existing deliverables. The architecture and preliminary ML research are historical evidence; the implementation and acceptance of each remaining criterion must be checked against its issue, commits, PRs and tests.
+- The JSON contract, PostgreSQL schema, mock ML service and initial language feasibility were scheduled for November and rescheduled to December (ALQ-161, ALQ-166, ALQ-167, ALQ-175).
 
-- Final supported languages and models depend on data access, feasibility and evaluation. March metrics: Precision, Recall, F1, ROC-AUC and confusion matrix where applicable; WER for transcription. No results are claimed yet.
+- Final supported languages and models depend on data access, feasibility and evaluation. March metrics: Precision, Recall, F1, ROC-AUC and confusion matrix where applicable; WER for transcription.
 
-### Recorded progress before the current revision
+### Recorded progress
 
-The saved 16 December 2026 issue snapshot records ALQ-156, ALQ-157, ALQ-158, ALQ-159, ALQ-160, ALQ-162 and ALQ-164 as Done. ALQ-163, ALQ-174 and ALQ-201 are recorded as ready after review (the original tracker state is `Готово после проверки`). These are recorded tracker states, not an independent re-certification of every criterion. Existing contributions remain part of project history regardless of any revised deadline.
+As of 16 December 2026, ALQ-156–160, ALQ-162 and ALQ-164 are recorded as Done; ALQ-163, ALQ-174 and ALQ-201 are recorded as ready after review.
 
-| Work | Historical evidence / current distinction |
+| Work | Deliverables and evidence |
 |---|---|
-| Repository foundation (ALQ-36) | [Initial structure and README](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/4a882e13407b9e9e2e0a42205f9eb6f27c7aab75); initial work exists, README revision and access/tag checks remain. |
-| Proposal, literature and relevance (ALQ-156–158) | [Document contributions](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/8b7270a886242eaa90cdb3807e29f7250a5c7ef3); current Done states preserved. |
-| Requirements, architecture and verification (ALQ-160, 161, 193, 199, 200) | [Initial technical documents](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/bb4029cc90a662665ce5942f255fd117d07feaee); subsequent contract, exports and review criteria are separate work. |
-| UX (ALQ-162) | [UX documentation](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/14c09735425ae2e57613c451c7186a111f5cbe35) and [mockups](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/99a576b21a83cfd06aa5a1a82ef7954dfe048c26); Done state preserved, prototype handoff review tracked separately. |
-| Backend (ALQ-164, 165) | [Merged skeleton PR #1](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/pull/1); [configuration PR #2](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/pull/2) is open as last checked. |
-| ML (ALQ-174–176) | [Dataset comparison](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/1b56292129c16a3b9947b33de48d8a3fac626588) and [preprocessing PR #3](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/pull/3); research and sample code are contributions, not proof of final trained model performance. |
-| Frontend (ALQ-183) | [Runnable shell](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/829b0c28124ffef64c32e932c7361c18007d9322); initial implementation exists, remaining acceptance criteria require verification. |
+| Repository foundation (ALQ-36) | [Initial structure and README](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/4a882e13407b9e9e2e0a42205f9eb6f27c7aab75); [documentation update](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/a2b143b7577ce7289cbc7b15f61792691a7e356d). |
+| Proposal, literature and relevance (ALQ-156–158) | [Document contributions](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/8b7270a886242eaa90cdb3807e29f7250a5c7ef3). |
+| Requirements, architecture and verification (ALQ-160, 161, 193, 199, 200) | [Initial technical documents](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/bb4029cc90a662665ce5942f255fd117d07feaee). |
+| UX (ALQ-162) | [UX documentation](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/14c09735425ae2e57613c451c7186a111f5cbe35) and [mockups](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/99a576b21a83cfd06aa5a1a82ef7954dfe048c26). |
+| Backend (ALQ-164, 165) | [Merged skeleton PR #1](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/pull/1); [configuration PR #2](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/pull/2) (open). |
+| ML (ALQ-174–176) | [Dataset comparison](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/1b56292129c16a3b9947b33de48d8a3fac626588) and [preprocessing PR #3](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/pull/3); preliminary research and data preparation. |
+| Frontend (ALQ-183) | [Runnable shell](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/commit/829b0c28124ffef64c32e932c7361c18007d9322). |
 
-Historical commit dates and review states must be retained; no completion date is inferred from a planned deadline.
+### Supervisor Feedback
 
-### Supervisor feedback
-
-Supervisor feedback (reported by the team): “Хорошо написано” (“Well written”). No specific corrections were mentioned in this feedback. The date and original message link have not been supplied.
+The supervisor provided positive feedback on the project documentation.
 
 ## 10.5 Risks
 
