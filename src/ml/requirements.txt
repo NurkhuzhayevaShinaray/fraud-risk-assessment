@@ -1,6 +1,12 @@
 pandas
-scikit-learn
 numpy
+scikit-learn
 matplotlib
 joblib
+tabulate
 jiwer
+fastapi
+uvicorn
+python-multipart
+httpx
+pytest
