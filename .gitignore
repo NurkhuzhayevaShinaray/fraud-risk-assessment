@@ -35,3 +35,9 @@ uploads/
 Thumbs.db
 .idea/
 .vscode/
+# Add these lines to the repository .gitignore (ML module)
+*.joblib
+.pytest_cache/
+src/ml/evaluation/*.png
+# keep these small templates even though "data/" is ignored elsewhere
+!src/ml/templates/
