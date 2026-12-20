@@ -24,14 +24,16 @@ A web application with five pages: Home (fraud news and alerts), Fraud Checker (
 
 **Supervisor:** Serek Azamat Galymzhanovich
 
-## Scope and status (16 December 2026)
+## Scope and status
 
-- Scope: text and uploaded prerecorded audio; no video analysis or identity verification. Risk estimates are indicative, not definitive.
-- Foundation: project proposal, user research, literature review, system and technology comparisons, and UX flows and mockups are recorded as complete (ALQ-156–160, ALQ-162).
-- Backend: the Express/TypeScript skeleton and health endpoint are merged. Configuration and common error handling are under review in [PR #2](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/pull/2).
-- Frontend: a runnable HTML/CSS/JavaScript shell with five routes and an initial Home layout exists in the `Saltanat` branch. Other pages are placeholders; verified news and real API integration remain outstanding.
-- ML: preliminary research and data preparation are available; [PR #3](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/pull/3) contains the sample preprocessing and splitting pipeline. Model training and evaluation remain in development.
-- Full application integration, Docker Compose and evaluation are planned.
+- **Scope:** Text and uploaded prerecorded audio analysis. No video analysis, live call monitoring or identity verification.
+- **Documentation:** Project proposal, user research, literature review, system and technology comparisons, requirements and UX design are documented.
+- **Backend:** Express/TypeScript skeleton, health endpoint, environment configuration, logging and centralized error handling are implemented.
+- **ML:** Data collection protocols, dataset feasibility analysis, fraud indicators, preprocessing, baseline training scripts, speech-to-text components and ML service tests are available. Final model evaluation is pending.
+- **Frontend:** Initial frontend shell with navigation, five application routes and Home page layout. Full functionality and API integration are pending.
+- **Integration:** PostgreSQL integration, full-system Docker Compose configuration and end-to-end testing are planned.
+
+Fraud risk assessments are indicative and do not constitute definitive proof of fraud.
 
 The full application is planned by 13 February 2027. See the [project calendar](docs/project-management.md#104-milestones).
 
@@ -56,7 +58,10 @@ The full application is planned by 13 February 2027. See the [project calendar](
 - [Historical YouTrack task mapping](docs/youtrack-id-migration.md)
 - [Existing systems comparison](docs/existing-systems-comparison.md)
 - [Technology comparison](docs/technology-comparison.md)
-
+- [ML service documentation](docs/ml-service.md)
+- [ML dataset feasibility](docs/ml-datasets-feasibility.md)
+- [Data collection protocol](docs/ml-data-collection-protocol.md)
+- [Frontend instructions](src/frontend/README.md)
 ## Run the available components locally
 
 Run the available components separately.
@@ -74,7 +79,7 @@ npm.cmd run dev
 
 Open `http://localhost:3000/api/health`. Expected response: `{"status":"ok"}`. The current skeleton defaults to port 3000 and does not require a running database or ML service for this check. On macOS/Linux use `npm` instead of `npm.cmd`. Configuration examples are in `config/.env.example`; keep real secrets out of Git.
 
-### Frontend shell (Saltanat branch, until merged)
+### Frontend shell (prototype)
 
 With Python 3 installed, run from the repository root:
 
