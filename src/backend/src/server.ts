@@ -1,8 +1,5 @@
-import 'dotenv/config';
 import { app } from './app';
+import { env } from './config/env';
+import { logger } from './config/logger';
 
-const port = Number(process.env.PORT) || 3000;
-
-app.listen(port, () => {
-  console.log(`Backend listening on http://localhost:${port}`);
-});
+app.listen(env.PORT, () => logger.info(`Backend listening on http://localhost:${env.PORT}`));
