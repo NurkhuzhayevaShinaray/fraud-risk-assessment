@@ -2,7 +2,13 @@
 
 ## 10.1 Repository
 
-The project uses one [GitHub repository](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment), organised into src/, docs/, diagrams/, tests/ and config/. The main branch contains reviewed changes. Commits and pull requests reference YouTrack issue IDs. Submission tags are `pre-defense-1`, `pre-defense-2` and `final-pre-defense`. Credentials and personal data must not be committed.
+The project uses one [GitHub repository](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment), organised into src/, docs/, diagrams/, tests/ and config/.
+
+The main branch contains reviewed changes. Commits and pull requests reference relevant YouTrack issue IDs.
+
+The PA1 submission will be identified by the Git tag `pa1`, created on the final reviewed commit. Diploma project milestones use separate pre-defense tags.
+
+Credentials and identifiable personal data must not be committed to the repository.
 
 ## 10.2 YouTrack
 
@@ -23,7 +29,14 @@ Each work item has an assignee, priority, deadline and acceptance criteria. Cont
 
 ## 10.4 Milestones
 
-The preliminary project calendar is aligned with the 2026–2027 academic calendar and subject to supervisor agreement.
+The preliminary project calendar is aligned with the 2026–2027 academic calendar and subject to supervisor agreement. The following calendar describes the full diploma project
+schedule. The separate 10-week Capstone Project plan is
+defined in the [Project Charter](proposal.md#112-project-charter).
+
+Preliminary implementation and evaluation are included in
+the Capstone Project, while extended testing, final
+evaluation and thesis preparation continue according
+to the diploma project calendar.
 
 | # | Milestone | Planned outcomes | Internal acceptance deadline / academic window | YouTrack |
 |---|---|---|---|---|
