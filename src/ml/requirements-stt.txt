@@ -1,0 +1,8 @@
+# Speech-to-text (heavy; only needed for the audio endpoint and compare_stt.py).
+# Also needs ffmpeg on the system:  brew install ffmpeg   /   apt install ffmpeg
+faster-whisper
+# Optional: Hugging Face Whisper checkpoints (Kazakh fine-tuned models) in scripts/compare_stt.py.
+# Large downloads (PyTorch + model weights, several hundred MB to several GB).
+transformers
+torch
+librosa
