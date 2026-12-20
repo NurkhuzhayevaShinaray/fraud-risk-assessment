@@ -53,18 +53,16 @@ The aim of this project is to develop and evaluate a web application that assess
 
 ## 1.7. Project Objectives
 
-The project has the following objectives:
-
-1. Review recent scientific literature on phishing, smishing, vishing, natural language processing, speech processing, and fraud risk assessment.
-2. Analyze existing fraud detection systems and identify their capabilities, limitations, and opportunities for improvement.
-3. Define the target users, functional requirements, non-functional requirements, and privacy considerations.
-4. Design the application architecture, user interface, and communication between the frontend, backend, and analysis components.
-5. Develop a web interface for submitting text and uploading supported audio recordings.
-6. Integrate suitable text classification and speech-processing methods, including speech-to-text transcription where required.
-7. Develop a results interface that presents the estimated risk level, suspicious indicators, explanations, and safety recommendations.
-8. Develop educational content about common fraud techniques and a Safety Assistant for responding to suspicious situations.
-9. Test the application's functionality, integration, usability, and analysis performance using appropriate evaluation metrics.
-10. Document the implementation, evaluation results, limitations, and possible future improvements.
+1. Review at least 12 relevant sources, including at least 8 scientific publications.
+2. Compare four existing fraud detection systems using eight consistent evaluation criteria.
+3. Define user requirements informed by three exploratory interviews and 13 consenting questionnaire responses.
+4. Design the application architecture and five-page user interface.
+5. Implement at least eight documented API endpoints and four core database tables.
+6. Integrate text classification and speech-to-text transcription methods.
+7. Develop a results interface presenting risk levels, suspicious indicators, explanations and safety recommendations.
+8. Develop educational content and a Safety Assistant for common suspicious situations.
+9. Evaluate functionality, integration and usability using at least 20 documented test cases and five users, and report classification and speech recognition metrics.
+10. Document implementation, evaluation results, limitations and future improvements.
 
 ## 1.8. Expected Outcomes
 
@@ -168,3 +166,40 @@ The full list of research publications [1]–[12] will be maintained in `literat
 [13] General Prosecutor's Office of the Republic of Kazakhstan, “О криминогенной ситуации за 2024 год” [On the Crime Situation in 2024], Jan. 23, 2025. https://www.gov.kz/org/prokuror/press/article/details/192800?lang=ru
 
 [14] Government of the Republic of Kazakhstan, “«Закон и порядок» и защита цифровых прав граждан на уровне Конституции: в Казахстане число кибер-мошенничеств сократилось на 40%, потерпевшим возмещено 5,9 млрд теңге,” Official Information Resource of the Prime Minister of Kazakhstan, 2026. https://primeminister.kz/ru/news/reviews/zakon-i-poryadok-i-zashchita-cifrovyh-prav-grazhdan-na-urovne-konstitucii-v-kazahstane-chislo-kiber-moshennichestv-sokratilos-na-40-poterpevshim-vozmeshcheno-59-mlrd-tenge-31984
+
+## 1.12. Project Charter
+
+**Course duration:** Capstone Project (150 course hours).
+
+**Stakeholders:** Project team members, academic supervisor, Capstone Project instructor and potential application users.
+
+**MVP:** The five-page application described in Section 1.8, limited to the project scope defined in Section 1.9.
+
+### Prior-work snapshot
+
+The project builds on existing user research, literature review, system comparisons, requirements, architecture and UX design. Initial backend, frontend and ML components have been developed. Full integration and final evaluation remain planned.
+
+### Capstone Course milestones
+
+| Weeks | Planned deliverables |
+|---|---|
+| 1–2 | Problem definition, charter, research and PA1 documentation |
+| 3–4 | Dataset preparation, baseline experiments and API contract |
+| 5–6 | Backend, database and text analysis integration |
+| 7–8 | Audio analysis and frontend integration |
+| 9–10 | Testing, evaluation, documentation and demonstration |
+
+### Success criteria and project management
+
+- Five application pages connected to the API.
+- At least eight documented API endpoints.
+- Passing tests for all Must requirements.
+- At least 20 documented test cases and five usability participants.
+- Documented classification and speech recognition evaluation.
+- Verification of privacy and temporary audio deletion requirements.
+
+Detailed responsibilities, milestones, risks and dependencies are maintained in the [Project Management document](project-management.md).
+
+Functional scope and priorities are defined in the [Requirements document](requirements.md), while evaluation metrics and acceptance criteria are maintained in the [Verification Plan](verification-plan.md).
+
+Project tasks are tracked in [YouTrack](https://alay-aq.youtrack.cloud). The charter and proposed targets are subject to team and supervisor review.
