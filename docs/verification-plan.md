@@ -1,5 +1,14 @@
 # 9. Verification and Evaluation Plan
 
+Initial API tests are planned for December 2026, full-system startup for February 2027, and functional, usability and ML evaluation for March 2027 (at least 20 test cases and five usability participants). The 10-week Capstone Project includes initial API testing,
+system integration, functional testing, preliminary ML
+evaluation and usability testing with at least five users
+and 20 documented test cases.
+
+Extended experiments and final diploma project evaluation
+may continue in March 2027 according to the agreed diploma
+project schedule.
+
 ## 9.1 Scope
 
 This section describes the backend and integration tests in detail. The evaluation of the ML models is shared with the ML contributor, and the final model, languages, datasets and experimental setup are confirmed by Kissami Shakhnaz.
@@ -61,6 +70,17 @@ The team must document at least 20 test cases in total. The backend part below h
 
 ## 9.5 Baseline Solutions for Comparison
 
+### Research Questions
+
+- **RQ1:** How do rule-based detection and TF-IDF with Logistic Regression compare with the selected ML method in detecting fraudulent Kazakh, Russian and mixed-language messages?
+- **RQ2:** How does speech-to-text transcription affect fraud classification performance compared with clean reference transcripts?
+
+The experiments will report precision, recall, F1-score,
+ROC-AUC, PR-AUC and confusion matrices where applicable.
+Speech recognition will be evaluated using word error rate.
+For RQ2, the same recordings and their reference transcripts
+will be compared to measure the impact of transcription errors.
+
 | Component | Baseline | Compared with |
 |---|---|---|
 | Text risk assessment | A rule-based baseline using keyword and pattern indicators | The selected ML method |
@@ -71,4 +91,34 @@ The rule-based baseline is supported by the literature review, which describes r
 
 ## 9.6 Test Environment and Release Criteria
 
-The test environment is Docker Compose with the backend, PostgreSQL and the ML service (or the mock service). Test data consists only of synthetic and public examples, with no real users' messages or recordings, and is kept in the repository without personal data. The prototype is ready for release when all Must requirements are verified, all documented test cases are executed with failures recorded, and known limitations (languages, formats, accuracy) are documented.
+The planned test environment uses Docker Compose with the
+backend, PostgreSQL and the real or mocked ML service.
+
+Functional and integration tests use synthetic or public
+test examples without personal data. ML experiments may use
+appropriately licensed or consented and anonymized datasets,
+following the [ML Data Collection Protocol](ml-data-collection-protocol.md).
+
+The prototype is ready for release when all Must requirements
+pass their acceptance tests, no unresolved critical failures
+remain, all documented test cases are executed, and known
+limitations concerning languages, formats and accuracy are
+documented.
+
+### Preliminary Acceptance Targets
+
+| Metric | Target |
+|---|---|
+| Functional correctness | All Must requirements pass their acceptance tests |
+| Test coverage | At least 20 documented and executed test cases |
+| Classification F1-score | ≥ 0.85 |
+| Fraud classification recall | ≥ 0.90 |
+| Speech recognition word error rate | ≤ 30% |
+| Usability | At least five participants |
+| Privacy | No permanent retention of submitted text, audio or transcripts |
+| Reliability | No unresolved critical failures |
+
+Model performance targets are preliminary. The ML contributor
+and supervisor will confirm the F1 averaging method, dataset
+splits, evaluation conditions and performance thresholds
+before final testing. These targets do not represent achieved results.
