@@ -1,27 +1,41 @@
 import { routes, resolveRoute } from './routes.js';
-import { homeMarkup } from './home.js';
+import { homeMarkup } from './pages/home.js';
+import { mountChecker } from './pages/checker.js';
+import { mountResults } from './pages/results.js';
+import { mountNavigation } from './components/navigation.js';
+import { getLocale, saveLocale, translator } from './i18n/index.js';
+import { createDraft, saveAssessment, getAssessment, clearAssessment } from './state/assessment.js';
+
 const main = document.querySelector('#main-content');
-const menu = document.querySelector('.menu-button');
-const mobileNav = document.querySelector('#mobile-nav');
-function closeMenu() { mobileNav.hidden = true; menu.setAttribute('aria-expanded','false'); }
+let locale = getLocale(), draft = createDraft(locale), cleanup = null, previousRoute = null, notice = '';
+const navigation = mountNavigation({
+  onLocale(value) {
+    if (value === locale) return;
+    locale = value; saveLocale(locale);
+    if (resolveRoute(location.hash) === '/results' && getAssessment()) {
+      clearAssessment(); notice = 'checker.languageChanged'; location.hash = '/checker';
+    } else render();
+  },
+  onSkip() { main.focus(); main.scrollIntoView({ block: 'start' }); }
+});
 function render(focus = false) {
-  const route = resolveRoute(location.hash);
-  const page = route ? routes[route] : { title:'Page not found',description:'Choose a page from the main navigation.',next:'/',action:'Return home' };
-  if (route === '/') main.innerHTML = homeMarkup;
+  cleanup?.(); cleanup = null;
+  const route = resolveRoute(location.hash), t = translator(locale);
+  if (previousRoute === '/checker' && route !== '/checker') draft = createDraft(locale);
+  if (route !== '/results') clearAssessment();
+  if (route === '/') main.innerHTML = homeMarkup(t);
+  else if (route === '/checker') {
+    cleanup = mountChecker(main, { t, locale, draft, notice: notice ? t(notice) : '', onResult(data) { saveAssessment(data, locale); location.hash = '/results'; } });
+    notice = '';
+  } else if (route === '/results') mountResults(main, getAssessment(), t);
   else {
-    main.innerHTML = `<section class="section-wrap page-body"><div class="page-intro"><h1>${page.title}</h1><p>${page.description}</p><a class="button primary large" href="#${page.next}">${page.action} ↗</a></div></section>`;
+    const page = routes[route] || { title: 'route.notFound', description: 'route.notFoundDesc', next: '/', action: 'nav.home' };
+    main.innerHTML = `<section class="section-wrap page-body"><div class="page-intro"><h1>${t(page.title)}</h1><p>${t(page.description)}</p><a class="button primary large" href="#${page.next}">${t(page.action)} ↗</a></div></section>`;
   }
-  document.title = `${page.title} | Alay-Aq`;
-  document.querySelectorAll('[data-route]').forEach(link => {
-    if (link.dataset.route === route) link.setAttribute('aria-current','page');
-    else link.removeAttribute('aria-current');
-  });
-  closeMenu();
-  if (focus) { window.scrollTo(0,0); main.focus({preventScroll:true}); }
+  document.title = `${t(routes[route]?.title || 'route.notFound')} | Alay-Aq`;
+  navigation.render(route, locale, t);
+  previousRoute = route;
+  if (focus) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
 }
-menu.addEventListener('click',() => { const open = mobileNav.hidden; mobileNav.hidden = !open; menu.setAttribute('aria-expanded',String(open)); });
-mobileNav.addEventListener('click',e => { if(e.target.closest('a')) { closeMenu(); if(e.target.closest('a').hash === location.hash) main.focus(); } });
-document.addEventListener('keydown',e => { if(e.key==='Escape' && !mobileNav.hidden) { closeMenu(); menu.focus(); } });
-document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault(); main.focus(); main.scrollIntoView({block:'start'});});
-window.addEventListener('hashchange',()=>render(true));
+window.addEventListener('hashchange', () => render(true));
 render();
