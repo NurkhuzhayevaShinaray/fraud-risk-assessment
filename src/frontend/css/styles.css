@@ -105,7 +105,6 @@
 .footer-links button { padding: 0; border: 0; color: var(--muted); background: none; font-size: 12px; }.footer-links button:hover { color: var(--pink); }
 .footer-bottom { padding-top: 22px; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(241,180,200,.1); color: #8f7d87; font-size: 10px; }.footer-bottom span { display: flex; gap: 5px; align-items: center; }
 
-/* Vanilla HTML adaptation of the existing Figma prototype. */
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
 .light-band a:focus-visible, .light-band button:focus-visible { outline-color: var(--dark-text); }
@@ -139,7 +138,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-
 .page-intro { max-width: 760px; }
 .page-intro h1 { font: 400 clamp(40px,6vw,67px)/1.1 var(--serif); }
 .page-intro > p { color: var(--muted); line-height: 1.7; }
-.placeholder-note { border-left: 3px solid var(--pink); padding: 14px 18px; background: var(--surface); margin-block: 30px; }
+
 .menu-button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; }
 @media (max-width: 1100px) {
  .desktop-nav, .header-cta { display:none; }

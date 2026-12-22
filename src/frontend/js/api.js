@@ -11,4 +11,3 @@ export async function requestJson(path, { method = 'GET', body, signal } = {}) {
   if (!response.ok) throw new Error(`API request failed (${response.status})`);
   return response.json();
 }
-// No requests are sent by the placeholder pages. Audio upload requires a separate multipart method.

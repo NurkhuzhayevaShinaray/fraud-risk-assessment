@@ -1,15 +1,21 @@
-# Alay-Aq frontend foundation
+# Alay-Aq Frontend
 
-Vanilla HTML, CSS and JavaScript. Presentation adapted from the supplied Figma Make source (`code.zip`), preserving original color tokens, editorial typography, asymmetric hero, light information band and three-step process. The Figma project is unchanged. No React, Vite or Tailwind dependency is required.
+HTML, CSS and JavaScript with shared styles and five application routes.
 
-Run from repo root: `python -m http.server 5500 --bind 127.0.0.1 --directory src/frontend`.
+## Run locally
 
-Open http://127.0.0.1:5500/. Stop with Ctrl+C. Fonts use Google Fonts when available; Georgia and Arial are offline fallbacks. No content is sent to an analysis API in this version.
+From the repository root:
 
-## Scope
-- FE-01: shell, five hash routes, responsive navigation, shared token-based styles and the existing API client configuration.
-- FE-02: initial Home visual layout only. The educational examples are explicitly illustrative, not actual news. Verified source/date/link and loading/empty/error states remain outstanding.
-- Checker, Results, Learn and Safety Assistant are placeholders, not finished pages. The backend and ML code are unchanged.
+```bash
+python -m http.server 5500 --bind 127.0.0.1 --directory src/frontend
+```
 
-## Check before committing
-Navigate all five routes; reload a non-home route; try an unknown route; use the keyboard and mobile menu; check desktop and 320–390px layouts; inspect console for errors. Confirm actual YouTrack ID before committing. Do not mark the full Home or other page tasks complete based on this patch.
+Open http://127.0.0.1:5500/. Stop the server with Ctrl+C.
+
+## Implementation status
+
+- ALQ-183: Application shell, navigation, responsive layout, shared styles and API client configuration.
+- ALQ-184: Initial Home layout; verified news and API integration are pending.
+- Fraud Checker, Results, Learn and Safety Assistant: navigation is available; functionality is pending.
+
+No assessment requests are sent in the current version.

@@ -9,8 +9,7 @@ function render(focus = false) {
   const page = route ? routes[route] : { title:'Page not found',description:'Choose a page from the main navigation.',next:'/',action:'Return home' };
   if (route === '/') main.innerHTML = homeMarkup;
   else {
-    // All strings come from the static route table, not user input.
-    main.innerHTML = `<section class="section-wrap page-body"><div class="page-intro"><p class="eyebrow">Alay-Aq · Development</p><h1>${page.title}</h1><p>${page.description}</p><p class="placeholder-note">Development placeholder. No fraud analysis is performed.</p><a class="button primary large" href="#${page.next}">${page.action} ↗</a></div></section>`;
+    main.innerHTML = `<section class="section-wrap page-body"><div class="page-intro"><h1>${page.title}</h1><p>${page.description}</p><a class="button primary large" href="#${page.next}">${page.action} ↗</a></div></section>`;
   }
   document.title = `${page.title} | Alay-Aq`;
   document.querySelectorAll('[data-route]').forEach(link => {

@@ -1,25 +1,21 @@
-# secrets and local config
 .env
 .env.*
 !.env.example
 *.pem
 *.key
 
-# Node
 node_modules/
 npm-debug.log*
 dist/
 build/
 coverage/
 
-# Python
 __pycache__/
 *.pyc
 .venv/
 venv/
 .ipynb_checkpoints/
 
-# Data and models (do not commit personal data or large files)
 data/
 uploads/
 *.wav
@@ -30,14 +26,11 @@ uploads/
 *.onnx
 *.pkl
 
-# OS / IDE
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
-# Add these lines to the repository .gitignore (ML module)
 *.joblib
 .pytest_cache/
 src/ml/evaluation/*.png
-# keep these small templates even though "data/" is ignored elsewhere
 !src/ml/templates/
