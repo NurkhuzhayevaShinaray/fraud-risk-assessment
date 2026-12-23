@@ -98,3 +98,24 @@ def test_normalize_replaces_volatile_tokens():
 def test_detect_language_heuristic():
     assert detect_language("Сәлем, ертең кездесеміз") == "kk"
     assert detect_language("Привет, завтра встретимся") == "ru"
+
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Ищу людей в команду, доход от 100$ в день, пишите + в лс", "easy_money_offer"),
+    ("Ищy людeй в кoмaнду, дoxoд oт 100$ в дeнь", "easy_money_offer"),  # Latin look-alikes
+    ("Мне пришел код, перешлите, пожалуйста", "request_for_sensitive_information"),
+])
+def test_new_scam_patterns(text, expected):
+    r = analyze_text(text)
+    assert expected in r["indicators"] and r["risk_level"] != "low", r
+
+
+@pytest.mark.parametrize("text", [
+    "Это явный признак проблемы с наушниками",
+    "Ищу партнёра по теннису, играю два раза в неделю",
+    "Ищем сотрудника в отдел продаж, обучение за счёт компании",
+    "Мне пришёл код от домофона, скинь мне потом адрес",
+])
+def test_ordinary_messages_stay_low(text):
+    assert analyze_text(text)["risk_level"] == "low"
