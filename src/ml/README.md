@@ -9,7 +9,7 @@ Fraud risk assessment for text and speech (Russian, Kazakh). Full description:
 cd src/ml
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m pytest tests                    # 57 tests
+python -m pytest tests                    # 59 tests
 uvicorn service.main:app --port 8000      # ML service for the backend
 ```
 
@@ -28,7 +28,7 @@ Audio needs the optional speech-to-text library and ffmpeg:
 ```
 alayaq_ml/     preprocess, indicators (rules), risk, explain, predict, data, datasets_config
 service/       FastAPI app (main.py) and speech-to-text wrapper (stt.py)
-scripts/       prepare_data, make_sample, train_baselines, compare_stt, anonymize, feasibility, make_synthetic
+scripts/       prepare_data, train_baselines, compare_stt, anonymize, feasibility, make_synthetic
 tests/         pytest suite
 templates/     dataset and STT manifest templates
 data/raw       original datasets (git-ignored)    data/processed   splits (git-ignored)
@@ -51,8 +51,8 @@ models/        trained models (git-ignored)       evaluation/      results, plot
    Add Kazakh fine-tuned models (`pip install -r requirements-stt-hf.txt`):
    `... --hf-models akuzdeuov/whisper-base.kk:kk abilmansplus/whisper-turbo-ksc2:kk`
 
-Numbers from `data/raw/sample.csv` (24 rows, written by hand) only prove that the
-pipeline runs. Do not put them in a report.
+Do not report metrics while `evaluation/results.md` shows the small-test-set warning
+(fewer than 100 test messages).
 
 ## Docker
 

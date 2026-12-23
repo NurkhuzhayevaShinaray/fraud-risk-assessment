@@ -1,9 +1,17 @@
+import warnings
+
+import numpy as np
 import pandas as pd
-from sklearn.model_selection import train_test_split
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.model_selection import StratifiedGroupKFold
 
 from .preprocess import normalize_text, detect_language
 
 SEED = 42
+SIMILARITY = 0.6   # char n-gram cosine above this = "same message, reworded"
+
+# Latin/Greek look-alikes that spammers put into Russian words
+_LOOKALIKES = str.maketrans("aceopxykutmhbαο", "асеорхукитмнвао")
 
 
 def load_datasets(configs, base_dir="."):
@@ -15,6 +23,8 @@ def load_datasets(configs, base_dir="."):
             "label": df[cfg["label_col"]].map(cfg["label_map"]),
             "source": cfg["source"],
             "synthetic": cfg.get("synthetic", False),
+            # optional column: rows from one article / one series share a value
+            "group": df["group"] if "group" in df.columns else None,
         })
         out["lang"] = cfg["lang"] if cfg.get("lang") else out["text"].map(detect_language)
         frames.append(out)
@@ -52,27 +62,88 @@ def report_balance(df):
               "and judge models by PR-AUC / recall, not accuracy.")
 
 
+def assign_groups(df, similarity=SIMILARITY):
+    """Return one group id per row. Rows end up in the same group when they share
+    a value in the ``group`` column OR when their texts are near-duplicates.
+    A group is never divided between train, val and test."""
+    parent = list(range(len(df)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def union(i, j):
+        parent[find(j)] = find(i)
+
+    if "group" in df.columns:
+        first = {}
+        for i, value in enumerate(df["group"]):
+            if pd.isna(value) or str(value).strip() == "":
+                continue
+            union(first.setdefault(str(value), i), i)
+
+    texts = [t.translate(_LOOKALIKES).replace("tok_num", " ") for t in df["text_norm"]]
+    if len(texts) > 1:
+        x = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 4), sublinear_tf=True).fit_transform(texts)
+        sim = (x @ x.T).tocoo()
+        for i, j, v in zip(sim.row, sim.col, sim.data):
+            if i < j and v >= similarity:
+                union(int(i), int(j))
+    return np.array([find(i) for i in range(len(df))])
+
+
+def _pick_fold(strata, groups, share):
+    """Choose a group-safe fold of about ``share`` of the rows whose label/language
+    mix is closest to the whole set. Only the class counts are looked at, never
+    model results."""
+    n_splits = max(2, round(1 / share))
+    want = strata.value_counts() * share
+    best, best_cost = None, None
+    for seed in range(SEED, SEED + 20):
+        cv = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+        with warnings.catch_warnings():   # "least populated class" (few Kazakh rows)
+            warnings.simplefilter("ignore", UserWarning)
+            folds = list(cv.split(np.zeros(len(strata)), strata, groups))
+        for _, idx in folds:
+            got = strata.iloc[idx].value_counts().reindex(want.index, fill_value=0)
+            cost = float((((got - want) ** 2) / want).sum())
+            if best_cost is None or cost < best_cost:
+                best, best_cost = idx, cost
+    return best
+
+
 def make_splits(df, test_size=0.15, val_size=0.15):
-    # Real data only in val/test: synthetic goes to train only.
+    """Group-aware split: similar rows and rows of one article stay on one side.
+    Real data only in val/test; synthetic goes to train only."""
+    df = df.copy()
+    df["split_group"] = assign_groups(df)
     real = df[~df["synthetic"]]
     synth = df[df["synthetic"]]
 
     strata = real["label"].astype(str) + "_" + real["lang"]
-    if strata.value_counts().min() < 3:   # too rare for stratifying by lang
-        print("Rare label/lang combos: stratifying by label only")
-        strata = real["label"]
+    test_idx = _pick_fold(strata, real["split_group"].to_numpy(), test_size)
+    test = real.iloc[test_idx]
+    rest = real.drop(test.index)
+    val_idx = _pick_fold(strata.loc[rest.index], rest["split_group"].to_numpy(), val_size / (1 - test_size))
+    val = rest.iloc[val_idx]
+    train = rest.drop(val.index)
 
-    train_val, test = train_test_split(real, test_size=test_size, stratify=strata, random_state=SEED)
-    strata_tv = strata.loc[train_val.index]
-    train, val = train_test_split(train_val, test_size=val_size / (1 - test_size),
-                                  stratify=strata_tv, random_state=SEED)
-    train = pd.concat([train, synth], ignore_index=True)
+    # a synthetic row that resembles a val/test row would leak it into train
+    held_out = set(val["split_group"]) | set(test["split_group"])
+    clash = synth["split_group"].isin(held_out)
+    if clash.any():
+        print(f"Dropped {int(clash.sum())} synthetic rows similar to val/test rows")
+    train = pd.concat([train, synth[~clash]], ignore_index=True)
+    print(f"Groups: {df['split_group'].nunique()} for {len(df)} rows")
     return train, val, test
 
 
 def check_leakage(train, val, test):
-    sets = {"train": set(train.text_norm), "val": set(val.text_norm), "test": set(test.text_norm)}
+    parts = {"train": train, "val": val, "test": test}
     for a, b in [("train", "val"), ("train", "test"), ("val", "test")]:
-        overlap = len(sets[a] & sets[b])
-        print(f"Overlap {a}/{b}: {overlap}")
-        assert overlap == 0, "Leakage detected!"
+        for col in ("text_norm", "split_group"):
+            overlap = len(set(parts[a][col]) & set(parts[b][col]))
+            print(f"Overlap {a}/{b} by {col}: {overlap}")
+            assert overlap == 0, "Leakage detected!"

@@ -116,7 +116,7 @@ validated on real data and must be tuned on a validation set (8.7).
 
 ## 8.6 Verification
 
-`cd src/ml && python -m pytest tests` runs 57 tests: rule detection for 11
+`cd src/ml && python -m pytest tests` runs 59 tests: rule detection for 11
 fraud messages in ru/kk/en, 9 legitimate messages that must stay low
 (including OTP messages and warnings), contract fields, error format, audio
 validation and temporary-file cleanup (with a fake transcriber), and the
@@ -131,7 +131,7 @@ test set of real messages.
 
 | Item | Tool | Status |
 |---|---|---|
-| Data cleaning, deduplication, leakage check, stratified split | `scripts/prepare_data.py` | done, tested on a 24-row sample |
+| Data cleaning, deduplication, leakage check, stratified split | `scripts/prepare_data.py` | done, run on 328 own messages (300 ru, 28 kk) |
 | Rule-based vs TF-IDF + Logistic Regression: precision, recall, F1, ROC-AUC, PR-AUC, confusion matrix, per-language results, top features | `scripts/train_baselines.py` | done; waits for real datasets |
 | Speech-to-text comparison: WER, CER, seconds per file | `scripts/compare_stt.py` | done; waits for 10-20 recordings (`src/ml/stt_recording_guide.md`) |
 | Language feasibility check for Kazakh and Russian | `docs/ml-datasets-feasibility.md`, `scripts/feasibility.py` | desk research done; measured verdict waits for own data |
