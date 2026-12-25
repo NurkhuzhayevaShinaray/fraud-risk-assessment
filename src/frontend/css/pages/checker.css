@@ -1,0 +1,34 @@
+.checker-page .page-intro { margin-bottom: 38px; }
+.assessment-panel { border: 1px solid var(--rose-border); border-radius: 16px; background: var(--ink-soft); overflow: hidden; }
+.checker-modes { display: flex; border-bottom: 1px solid var(--line); }
+.checker-modes button { min-height: 58px; padding: 14px 25px; color: var(--muted); background: transparent; border: 0; border-right: 1px solid var(--line); border-bottom: 2px solid transparent; }
+.checker-modes button[aria-pressed="true"] { color: var(--pink); background: var(--surface); border-bottom-color: var(--pink); }
+.checker-grid { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); }
+#assessment-form { min-width: 0; padding: clamp(20px, 4vw, 38px); }
+#assessment-form label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 10px; }
+#assessment-form select, #assessment-form textarea, .upload-box { width: 100%; color: var(--text); background: var(--ink); border: 1px solid var(--line); border-radius: 9px; padding: 13px; font: inherit; }
+#assessment-form select { max-width: 260px; margin-bottom: 27px; color-scheme: dark; }
+#assessment-form textarea { resize: vertical; min-height: 190px; line-height: 1.6; }
+#assessment-form textarea::placeholder { color: var(--muted); opacity: .8; }
+#assessment-form [aria-invalid="true"] { border-color: var(--danger); }
+#assessment-form select:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.checker-field-heading, .checker-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.checker-clear { color: var(--pink); background: transparent; border: 0; min-height: 44px; padding: 0 5px; }
+.checker-hint { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 10px 0; overflow-wrap: anywhere; }
+.checker-actions { margin-top: 24px; }
+.checker-error { color: var(--danger); margin-top: 16px; padding: 12px; border: 1px solid var(--danger); border-radius: 8px; line-height: 1.5; overflow-wrap: anywhere; }
+.checker-privacy { min-width: 0; padding: clamp(22px, 4vw, 36px); border-left: 1px solid var(--line); background: var(--surface); }
+.checker-privacy h2 { font: 400 30px/1.2 var(--serif); }
+.checker-privacy ul { padding-left: 20px; line-height: 1.75; }
+.checker-privacy li { color: var(--muted); margin-bottom: 12px; }
+.upload-box input { width: 100%; color: var(--text); }
+.upload-box input::file-selector-button { padding: 9px 13px; margin-right: 12px; border: 0; border-radius: 6px; background: var(--blush); color: var(--dark-text); cursor: pointer; }
+@media (max-width: 800px) {
+  .checker-grid { grid-template-columns: 1fr; }
+  .checker-privacy { border-left: 0; border-top: 1px solid var(--line); }
+  .checker-modes button { flex: 1; padding-inline: 10px; }
+  .checker-actions { flex-wrap: wrap; }
+  .checker-actions .button { width: 100%; }
+}
+#assessment-form select { max-width: 100%; width: min(100%, 350px); }
+.upload-box:focus-within { border-color: var(--pink); }

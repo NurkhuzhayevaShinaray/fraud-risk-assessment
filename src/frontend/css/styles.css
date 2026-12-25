@@ -2,7 +2,11 @@
 @import url('./tokens.css');
 @layer base {
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
   body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
   button, input, textarea { font: inherit; }
   button { cursor: pointer; }
@@ -10,7 +14,7 @@
   h1, h2, h3, p { margin-top: 0; }
 }
 
-.app-shell { min-height: 100vh; overflow: hidden; background: radial-gradient(circle at 76% 3%, rgba(154, 74, 111, .1), transparent 24%), var(--ink); }
+.app-shell { min-height: 100vh; background: radial-gradient(circle at 76% 3%, rgba(154, 74, 111, .1), transparent 24%), var(--ink); }
 .section-wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
 .icon { flex: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -105,7 +109,6 @@
 .footer-links button { padding: 0; border: 0; color: var(--muted); background: none; font-size: 12px; }.footer-links button:hover { color: var(--pink); }
 .footer-bottom { padding-top: 22px; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(241,180,200,.1); color: #8f7d87; font-size: 10px; }.footer-bottom span { display: flex; gap: 5px; align-items: center; }
 
-/* Vanilla HTML adaptation of the existing Figma prototype. */
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
 .light-band a:focus-visible, .light-band button:focus-visible { outline-color: var(--dark-text); }
@@ -114,7 +117,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-
 .skip:focus { transform: none; }
 #main-content { scroll-margin-top: 90px; }
 .logo-mark, .nav-link.active::after, .button.primary, .status-orb span, .home-cta { box-shadow: none; }
-.app-shell { background: var(--ink); overflow: clip; }
+.app-shell {
+  background: var(--ink);
+  overflow: visible;
+}
 .hero::before { background: var(--ink-soft); box-shadow: none; border-radius: 18px; }
 .hero { min-height: 570px; gap: 54px; padding-block: 76px; }
 .hero h1 { font-size: clamp(43px,5.5vw,72px); line-height: 1.02; }
@@ -139,7 +145,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-
 .page-intro { max-width: 760px; }
 .page-intro h1 { font: 400 clamp(40px,6vw,67px)/1.1 var(--serif); }
 .page-intro > p { color: var(--muted); line-height: 1.7; }
-.placeholder-note { border-left: 3px solid var(--pink); padding: 14px 18px; background: var(--surface); margin-block: 30px; }
+
 .menu-button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; }
 @media (max-width: 1100px) {
  .desktop-nav, .header-cta { display:none; }
@@ -157,11 +163,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-
 }
 @media (min-width:1101px) { .mobile-nav { display:none !important; } }
 @media (max-width:700px) {
- .section-wrap,.header-inner { width:calc(100% - 32px); } .header-inner { height:66px; }
- .hero { padding-block:45px; min-height:auto; } .hero::before { inset-block:12px; }
- .hero-content { padding-inline:20px; } .hero h1 { font-size:clamp(38px,10vw,49px); letter-spacing:-1px; }
- .hero-actions { flex-direction:column; } .signal-card { margin:0 20px; padding:18px; }
- .signal-card blockquote { font-size:23px; } .light-band,.home-process { padding-block:55px; }
+  .section-wrap,.header-inner { width:calc(100% - 32px); } .header-inner { height:66px; }
+  .hero { padding-block:45px; min-height:auto; } .hero::before { inset-block:12px; }
+  .hero-content { padding-inline:20px; } .hero h1 { font-size:clamp(38px,10vw,49px); letter-spacing:-1px; }
+  .hero-actions { flex-direction:column; } .signal-card { margin:0 20px; padding:18px; }
+  .signal-card blockquote { font-size:23px; } .light-band,.home-process { padding-block:55px; }
  .awareness-grid,.section-heading.split,.news-grid,.scheme-preview { grid-template-columns:1fr; gap:20px; }
  .awareness-grid h2,.section-heading h2 { font-size:34px; }
  .news-grid article:last-child { grid-column:auto; } .news-grid article { min-height:0; }

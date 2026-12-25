@@ -87,7 +87,7 @@ With Python 3 installed, run from the repository root:
 python -m http.server 5500 --bind 127.0.0.1 --directory src/frontend
 ```
 
-Open `http://127.0.0.1:5500/`. Check navigation, mobile layout and browser console. The shell does not send content to an analysis API. See [frontend instructions on the Saltanat branch](https://github.com/NurkhuzhayevaShinaray/fraud-risk-assessment/blob/Saltanat/src/frontend/README.md). Stop either local server with Ctrl+C.
+Open `http://127.0.0.1:5500/`. Check navigation, mobile layout and browser console. The shell does not send content to an analysis API. See [frontend instructions](src/frontend/README.md). Stop either local server with Ctrl+C.
 
 ### Testing
 
