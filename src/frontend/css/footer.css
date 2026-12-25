@@ -1,0 +1,5 @@
+.site-footer{border-top:1px solid var(--line);padding-block:22px;color:var(--soft);font-size:.82em}
+.footer-top,.footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-links{display:flex;gap:14px;flex-wrap:wrap}
+.footer-bottom{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.footer-top p{margin-top:8px}

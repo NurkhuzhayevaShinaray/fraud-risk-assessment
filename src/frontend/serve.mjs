@@ -1,0 +1,8 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.dirname(fileURLToPath(import.meta.url));
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.woff':'font/woff','.json':'application/json'};
+const port=Number(process.env.FRONTEND_PORT || 5500);
+http.createServer((req,res)=>{try{const url=new URL(req.url,'http://localhost');const rel=decodeURIComponent(url.pathname).replace(/^\/+/, '')||'index.html';if(!['GET','HEAD'].includes(req.method)||!(rel==='index.html'||/^(css|assets|dist)\//.test(rel))||rel.split(/[\\/]/).includes('..')){res.writeHead(404);return res.end('Not found');}const f=path.resolve(root,rel);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end('Not found');}const real=fs.realpathSync(f);const realRoot=fs.realpathSync(root);if(!real.startsWith(realRoot+path.sep)||!(rel==='index.html'?real===path.join(realRoot,'index.html'):real.startsWith(path.join(realRoot,rel.split('/')[0])+path.sep))){res.writeHead(404);return res.end('Not found');}res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'});if(req.method==='HEAD')return res.end();fs.createReadStream(real).pipe(res);}catch{res.writeHead(400);res.end('Bad request');}}).listen(port,'127.0.0.1',()=>console.log('Alay-Aq: http://127.0.0.1:'+port));
