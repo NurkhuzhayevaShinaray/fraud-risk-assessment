@@ -1,4 +1,8 @@
-.ui-language { min-height: 44px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--ink-soft); color: var(--text); font: inherit; color-scheme: dark; }
-.ui-language:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
-@media (max-width: 1100px) { .header-inner { gap: 10px; } .ui-language { margin-left: auto; } }
-@media (max-width: 400px) { .header-inner { gap: 6px; } .logo { gap: 6px; font-size: 19px; } }
+.site-header{border-bottom:1px solid var(--line);background:var(--paper)}
+.header-inner{display:flex;align-items:center;gap:18px;min-height:72px;padding-block:12px;flex-wrap:wrap}
+.logo{font-size:24px;line-height:1.2;font-weight:900;letter-spacing:-.045em;color:var(--ink);text-decoration:none;background:linear-gradient(transparent 73%,var(--marker) 73% 93%,transparent 93%);white-space:nowrap;display:inline-block}
+.desktop-nav{display:flex;align-items:center;justify-content:center;gap:16px;flex:1;flex-wrap:wrap}
+.nav-link,.mobile-nav a{font-size:.85em;font-weight:600;color:var(--ink);text-decoration:none;padding-block:10px;border-bottom:3px solid transparent}
+.nav-link[aria-current=page],.mobile-nav a[aria-current=page]{border-color:var(--blue);font-weight:800}
+.ui-language{width:auto!important;margin:0!important;font-size:.85em;font-weight:800}
+.menu-button,.mobile-nav{display:none}

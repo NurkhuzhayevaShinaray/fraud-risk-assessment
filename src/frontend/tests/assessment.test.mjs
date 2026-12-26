@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateText, validateAudio, countCharacters } from '../js/utils/validation.js';
-import { MAX_AUDIO_BYTES, MAX_AUDIO_SECONDS } from '../js/config.js';
-import { submitAssessment, validateAssessment } from '../js/services/assessment.js';
-import { errorMessage } from '../js/utils/errors.js';
-import { translator } from '../js/i18n/index.js';
-import ru from '../js/i18n/ru.js';
-import kk from '../js/i18n/kk.js';
-import { homeMarkup } from '../js/pages/home.js';
-import { createDraft, saveAssessment, getAssessment, clearAssessment } from '../js/state/assessment.js';
+import { validateText, validateAudio, countCharacters } from '../dist/utils/validation.js';
+import { MAX_AUDIO_BYTES, MAX_AUDIO_SECONDS } from '../dist/config.js';
+import { submitAssessment, validateAssessment } from '../dist/services/assessment.js';
+import { errorMessage } from '../dist/utils/errors.js';
+import { translator } from '../dist/i18n/index.js';
+import ru from '../dist/i18n/ru.js';
+import kk from '../dist/i18n/kk.js';
+import { homeMarkup } from '../dist/pages/home.js';
+import { createDraft, saveAssessment, getAssessment, clearAssessment } from '../dist/state/assessment.js';
 const response = { risk_level:'high', indicators:['urgent_request'], explanation:'Тест', recommendations:['Тест'], language:'ru', disclaimer:'Тест' };
 
 test('Text boundaries and Unicode characters', () => {

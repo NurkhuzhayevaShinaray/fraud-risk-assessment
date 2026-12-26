@@ -1,0 +1,12 @@
+@media(max-width:960px){.desktop-nav{display:none}
+.menu-button{display:inline-block}
+.ui-language{margin-left:auto!important}
+.mobile-nav:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;padding:12px 20px;border-top:1px solid var(--line)}}
+@media(max-width:800px){.hero,.checker-grid,.result-grid,.content-split,.content-grid,.section-heading.split,.scheme-preview,.process-list{grid-template-columns:1fr;gap:18px}
+.hero{padding-block:32px}
+.assessment-panel,.content-card,.signal-card,.result-card{padding:16px}
+.header-inner{gap:10px;min-height:64px}
+.page-body{padding-block:28px 40px}
+h1{font-size:32px}
+.checker-grid{gap:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

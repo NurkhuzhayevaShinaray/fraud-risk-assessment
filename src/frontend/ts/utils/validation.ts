@@ -1,26 +1,26 @@
 import { MAX_TEXT_CHARS, MAX_AUDIO_BYTES, MAX_AUDIO_SECONDS, AUDIO_EXTENSIONS } from '../config.js';
-export const countCharacters = text => Array.from(text).length;
-export function validateText(text) {
+export const countCharacters = (text: string) => Array.from(text).length;
+export function validateText(text: string) {
   if (!text.trim()) return 'EMPTY_TEXT';
   if (countCharacters(text) > MAX_TEXT_CHARS) return 'TEXT_TOO_LONG';
   return null;
 }
-export function validateAudio(file, duration) {
+export function validateAudio(file: Pick<File, "name" | "size"> | null, duration?: number | null) {
   if (!file) return 'NO_FILE';
-  if (!file.name.includes('.') || !AUDIO_EXTENSIONS.includes(file.name.split('.').pop().toLowerCase())) return 'UNSUPPORTED_MEDIA_TYPE';
+  if (!file.name.includes('.') || !AUDIO_EXTENSIONS.includes(file.name.split('.').pop()!.toLowerCase())) return 'UNSUPPORTED_MEDIA_TYPE';
   if (!file.size) return 'EMPTY_FILE';
   if (file.size > MAX_AUDIO_BYTES) return 'FILE_TOO_LARGE';
-  if (Number.isFinite(duration) && duration > MAX_AUDIO_SECONDS) return 'AUDIO_TOO_LONG';
+  if (typeof duration === "number" && Number.isFinite(duration) && duration > MAX_AUDIO_SECONDS) return 'AUDIO_TOO_LONG';
   return null;
 }
-export function readAudioDuration(file, signal) {
-  return new Promise(resolve => {
+export function readAudioDuration(file: File, signal?: AbortSignal): Promise<number | null> {
+  return new Promise<number | null>(resolve => {
     if (signal?.aborted) return resolve(null);
     const audio = document.createElement('audio');
     const url = URL.createObjectURL(file);
-    let timer;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     let settled = false;
-    function finish(duration) {
+    function finish(duration: number | null) {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
