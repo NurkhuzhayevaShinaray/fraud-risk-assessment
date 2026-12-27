@@ -111,9 +111,11 @@ documented.
 |---|---|
 | Functional correctness | All Must requirements pass their acceptance tests |
 | Test coverage | At least 20 documented and executed test cases |
-| Classification F1-score | ≥ 0.85 |
-| Fraud classification recall | ≥ 0.90 |
-| Speech recognition word error rate | ≤ 30% |
+| Classification F1-score | ≥ 0.80 (PA2 target SC5; the earlier preliminary value was 0.85) |
+| Fraud classification recall | ≥ 0.85 (PA2 target SC5; the earlier preliminary value was 0.90) |
+| Speech recognition word error rate | ≤ 30% (Russian) |
+| Text response time (p95) | ≤ 10 s |
+| Audio response time (p95) | ≤ 120 s for recordings up to 60 s |
 | Usability | At least five participants |
 | Privacy | No permanent retention of submitted text, audio or transcripts |
 | Reliability | No unresolved critical failures |

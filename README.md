@@ -28,10 +28,10 @@ A web application with five pages: Home (fraud news and alerts), Fraud Checker (
 
 - **Scope:** Text and uploaded prerecorded audio analysis. No video analysis, live call monitoring or identity verification.
 - **Documentation:** Project proposal, user research, literature review, system and technology comparisons, requirements and UX design are documented.
-- **Backend:** Express/TypeScript skeleton, health endpoint, environment configuration, logging and centralized error handling are implemented.
-- **ML:** Data collection protocols, dataset feasibility analysis, fraud indicators, preprocessing, baseline training scripts, speech-to-text components and ML service tests are available. Final model evaluation is pending.
-- **Frontend:** Initial frontend shell with navigation, five application routes and Home page layout. Full functionality and API integration are pending.
-- **Integration:** PostgreSQL integration, full-system Docker Compose configuration and end-to-end testing are planned.
+- **Backend:** Text and audio assessment, Learn, Safety Assistant, news and health endpoints, PostgreSQL migrations, validation, common errors and automated tests are implemented.
+- **ML:** Rule-based Russian/Kazakh service, dataset preparation, two evaluated text baselines, speech-to-text wrapper and tests are available. Speech-to-text comparison and final model evaluation are pending.
+- **Frontend:** Five pages in Russian and Kazakh are implemented in strict TypeScript and connected to the API.
+- **Integration:** Text assessment works end to end. Live audio regression, Docker Compose and full verification are planned.
 
 Fraud risk assessments are indicative and do not constitute definitive proof of fraud.
 
@@ -41,11 +41,11 @@ The full application is planned by 13 February 2027. See the [project calendar](
 
 | Component | Technology |
 |---|---|
-| Frontend | HTML, CSS, JavaScript |
+| Frontend | HTML, modular CSS, TypeScript |
 | UX design | Figma / Figma Make |
 | Backend | Node.js, Express, TypeScript |
-| Database | PostgreSQL (planned integration) |
-| ML / speech | Python, candidate NLP and speech-to-text methods (final selection pending evaluation) |
+| Database | PostgreSQL |
+| ML / speech | Python, FastAPI, scikit-learn, faster-whisper |
 | Deployment | Docker Compose (planned full-system startup) |
 | Project management | YouTrack and GitHub |
 
@@ -61,35 +61,55 @@ The full application is planned by 13 February 2027. See the [project calendar](
 - [ML service documentation](docs/ml-service.md)
 - [ML dataset feasibility](docs/ml-datasets-feasibility.md)
 - [Data collection protocol](docs/ml-data-collection-protocol.md)
+- [AI use log](docs/ai-log.md)
 - [Frontend instructions](src/frontend/README.md)
 ## Run the available components locally
 
-Run the available components separately.
+Start the three services separately. On Windows PowerShell use `npm.cmd` instead of `npm`.
 
-### Backend skeleton (main)
+### 1. ML service
 
-With Node.js and npm installed, from the repository root:
+```bash
+cd src/ml
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install -r requirements.txt
+uvicorn service.main:app --port 8000
+```
 
-```powershell
+Audio also needs ffmpeg and `requirements-stt.txt`. See the [ML README](src/ml/README.md).
+
+### 2. Backend
+
+Create a PostgreSQL database. Copy `config/.env.example` to `src/backend/.env` and set `DATABASE_URL`.
+
+```bash
 cd src/backend
-npm.cmd ci
-npm.cmd run build
-npm.cmd run dev
+npm ci
+npm run migrate
+npm run dev
 ```
 
-Open `http://localhost:3000/api/health`. Expected response: `{"status":"ok"}`. The current skeleton defaults to port 3000 and does not require a running database or ML service for this check. On macOS/Linux use `npm` instead of `npm.cmd`. Configuration examples are in `config/.env.example`; keep real secrets out of Git.
+Check `http://localhost:3000/api/health`.
 
-### Frontend shell (prototype)
+### 3. Frontend
 
-With Python 3 installed, run from the repository root:
+Node.js 22 or later is required.
 
-```powershell
-python -m http.server 5500 --bind 127.0.0.1 --directory src/frontend
+```bash
+cd src/frontend
+npm ci
+npm start
 ```
 
-Open `http://127.0.0.1:5500/`. Check navigation, mobile layout and browser console. The shell does not send content to an analysis API. See [frontend instructions](src/frontend/README.md). Stop either local server with Ctrl+C.
+Open `http://127.0.0.1:5500/`. See the [frontend README](src/frontend/README.md).
 
 ### Testing
+
+| Component | Command |
+|---|---|
+| ML (`src/ml`) | `python -m pytest tests` |
+| Backend (`src/backend`) | `npm test` |
+| Frontend (`src/frontend`) | `npm test` |
 
 For API, functional, integration, privacy, usability and ML evaluation, see the [verification plan](docs/verification-plan.md).
 
