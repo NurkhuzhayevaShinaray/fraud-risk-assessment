@@ -1,0 +1,43 @@
+sequenceDiagram
+    actor U as User
+    participant F as Frontend
+    participant B as Backend REST API
+    participant M as ML Service
+    participant S as Speech-to-text
+
+    U->>F: Select prerecorded audio
+    F->>B: POST /api/analyze/audio
+    B->>B: Check extension and upload size
+
+    alt Upload rejected by middleware
+        B-->>F: Validation / upload error
+    else Upload accepted
+        B->>B: Store with generated filename
+        B->>B: Validate actual audio and duration
+
+        alt Valid recording
+            B->>M: POST /ml/analyze/audio
+            alt ML service processes recording
+                M->>M: Create temporary audio copy
+                M->>S: Transcribe audio
+                S-->>M: Transcript or error
+                M->>M: Delete temporary ML copy
+                alt Nonempty transcript
+                    M->>M: Assess recognized speech
+                    M-->>B: Risk, indicators, explanation, transcript
+                    B->>B: Validate response and prepare advice
+                    Note over B,M: Optional second text analysis for interface language
+                else Transcription fails or no speech
+                    M-->>B: Documented ML error
+                end
+            else Timeout or unavailable service
+                B->>B: Map failure to 504 or 503
+            end
+        else Invalid content or duration
+            B->>B: Prepare validation error
+        end
+        B->>B: Delete temporary upload (finally)
+        B-->>F: JSON assessment or mapped error
+    end
+
+    F-->>U: Display result and disclaimer or error
