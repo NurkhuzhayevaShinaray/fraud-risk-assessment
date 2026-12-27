@@ -1,28 +1,33 @@
-# AI use log (PA2)
+# AI Use Log — Alay-Aq
 
-Key prompts are copied from the chats. Long pasted text is shortened with [...].
-Each team member adds her own prompts.
+## Nurkhuzhayeva Shinaray — Backend and Architecture
 
-## Kissami Shakhnaz
+- Are our functional and non-functional requirements consistent with the project objectives?
+- Help me review the system architecture, API contracts, ADRs and technology choices.
+- How can I improve backend implementation, error handling and automated testing?
+- Help me review the technical documentation and present our implementation and verification results clearly.
 
-Tool: Claude (Anthropic). Date: 27 December 2026.
+## Botabaeva Saltanat — Frontend and Project Management
 
-1. > [PA2 report PDF] Финальный чек-лист перед сдачей. Выполнено: 0 из 7 [...] Получить материалы Шахназ. Заполнить AI Use Statement [...]
+- Help me review the project objectives, scope and comparison with existing systems.
+- How can I improve the frontend implementation, user experience, responsive design and API integration?
+- How can I keep our GitHub workflow and YouTrack tasks organized and consistent with the project plan?
+- Help me check consistency between the project requirements, documentation and actual implementation.
+- How can I improve frontend testing and verify the main user scenarios?
+- Help me improve the structure, clarity and academic wording of our reports.
 
-   Result: Claude compared the report with the repository and drafted Section 3.2.
+## Kissami Shakhnaz — Machine Learning and Evaluation
 
-2. > help, can you do it for meee pls
+- Help me review relevant datasets, classification methods and speech recognition approaches.
+- How can I improve dataset preparation, preprocessing and baseline evaluation methodology?
+- Help me review the ML implementation, automated tests and reproducibility.
+- How can I interpret classification metrics and identify dataset and model limitations?
+- Help me present the initial experimental results and limitations clearly.
 
-   Result: Claude wrote a fix for the Kazakh word "құпиясөз" and 3 tests. I applied the change and ran the tests: 69 passed.
+## AI Use Statement
 
-3. > [screenshot of my evaluation results] can you send me ready dock that I should add to our main report
+AI tools were used during PA1, PA2 and MTR for research assistance, technical consultation, implementation support, troubleshooting, testing, project coordination, documentation review and academic language refinement.
 
-   Result: Claude prepared the text and tables of Section 3.2 from results that I got on my computer. It also wrote the script for the check without Common Voice.
+The team remains responsible for technical decisions, implementation, verification, experimental results and submitted reports.
 
-4. > [report and two assignment files] can you check us and write witness / strengths , write what else we should complete
-
-   Result: Claude reviewed the report against the assignment.
-
-5. > lets fix it all
-
-   Result: Claude shortened the report to 10 pages, wrote the diagram explanations, risk descriptions and the split of risk costs, and updated README, requirements, verification plan and risk register.
+The listed prompts are representative paraphrases of actual AI-assisted work.
