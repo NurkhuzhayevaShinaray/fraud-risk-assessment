@@ -94,17 +94,19 @@ The supervisor provided positive feedback on the project documentation.
 
 ## 10.5 Risks
 
-| ID | Risk | Likelihood | Impact | Mitigation | Owner |
-|---|---|---|---|---|---|
-| R1 | Reliable processing is not available for Kazakh or Russian text and audio | High | High | Language feasibility check early; document supported languages; do not present unsupported languages as completed | ML |
-| R2 | Speech-to-text quality is too low for useful analysis | Medium | High | Compare existing models on sample recordings; restrict formats and duration; report word error rate | ML |
-| R3 | The ML service is late or its interface changes | Medium | High | Agree the JSON contract now; develop against a mock service; version the contract | Backend and ML |
-| R4 | Audio processing takes too long for a normal request | Medium | Medium | Timeouts and clear errors; asynchronous job endpoint (GET /api/analyze/jobs/:id) if needed | Backend |
-| R5 | Lack of suitable labelled data | Medium | High | Use public datasets; document dataset limitations; evaluate only where labelled data exist | ML |
-| R6 | Uploaded recordings or messages expose personal data | Low | High | Temporary storage with deletion; no sensitive content in logs or database; synthetic test data only | Backend |
-| R7 | News sources are unreliable or restrict automated use | Medium | Low | Use a small number of verified sources; allow manual news entries; treat automatic collection as optional | Backend |
-| R8 | Scope grows beyond the available time | Medium | Medium | Keep the exclusions in the proposal; prioritise Must requirements; review scope at each milestone | All |
-| R9 | Work is concentrated at the end and contributions are not traceable | Medium | Medium | YouTrack tasks with owners; small commits with task IDs; pull request reviews | All |
+P and I use a five-point scale (Low = 1, Medium = 3, High = 5). Exposure is P × I. The cost estimate is the extra effort if the risk occurs plus direct spending with existing equipment and free resources. Total contingency: 18–36 h.
+
+| ID | Risk and description | P | I | P × I | Cost estimate | Response | Owner |
+|---|---|---|---|---|---|---|---|
+| R1 | Insufficient language support: Kazakh or Russian results are too weak to present as supported | 5 | 5 | 25 | 4–6 h; 0 KZT | Evaluate languages separately; do not present unsupported languages as completed | Shakhnaz |
+| R2 | Low speech-to-text accuracy: wrong transcripts hide fraud indicators | 3 | 5 | 15 | 2–5 h; 0 KZT | Compare models with reference transcripts and WER | Shakhnaz |
+| R3 | ML service delay or interface change blocks integration | 3 | 5 | 15 | 2–4 h; 0 KZT | Version the contract; mock service; integration tests | Shinaray, Shakhnaz |
+| R4 | Slow audio processing: requests exceed the timeout | 3 | 3 | 9 | 2–4 h; 0 KZT | Enforce limits; measure latency; asynchronous job if needed | Shinaray |
+| R5 | Insufficient labelled data: metrics are not representative | 3 | 5 | 15 | 2–5 h; 0 KZT | Public data with recorded licences; limit claims | Shakhnaz |
+| R6 | Personal data exposure through logs or temporary files | 1 | 5 | 5 | 3–5 h; 0 KZT | Validation, cleanup and safe logging | Shinaray |
+| R7 | Unreliable news sources or usage restrictions | 3 | 1 | 3 | 1–3 h; 0 KZT | Verified sources and curated entries | Shinaray |
+| R8 | Scope expansion: optional features delay Must requirements | 3 | 3 | 9 | 1–2 h; 0 KZT | Prioritize Must requirements; review scope at milestones | All |
+| R9 | Late work or poor contribution traceability | 3 | 3 | 9 | 1–2 h; 0 KZT | Task owners, small commits with task IDs, pull request reviews | All |
 
 ## 10.6 Dependencies
 

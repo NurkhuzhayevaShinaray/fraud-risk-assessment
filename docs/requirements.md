@@ -74,8 +74,8 @@ Priority follows the MoSCoW scheme: Must means the requirement is mandatory for 
 
 | ID | Category | Requirement | Priority | Acceptance criterion | Verif. |
 |---|---|---|---|---|---|
-| NFR-01 | Performance | Text assessment shall respond within a reasonable time under normal prototype load. | Should | 90% of text requests of typical length respond within a couple of minutes in the demonstration environment. | T |
-| NFR-02 | Performance | Audio assessment shall complete within a reasonable time for recordings of supported duration. | Should | Processing of a recording of the maximum duration completes within 5-10 min, or an asynchronous job is used (FR-13). | T |
+| NFR-01 | Performance | Text assessment shall respond within a reasonable time under normal prototype load. | Should | The 95th percentile (p95) response time for text of typical length is at most 10 s over 30 requests after warm-up in the demonstration environment (SC7). | T |
+| NFR-02 | Performance | Audio assessment shall complete within a reasonable time for recordings of supported duration. | Should | The p95 processing time for recordings up to 60 s is at most 120 s over 30 requests after warm-up; the longest supported recording completes within 10 min, or an asynchronous job is used (FR-13) (SC7). | T |
 | NFR-03 | Security | All input, including uploaded files, shall be validated on the server. | Must | Requests with invalid fields, wrong content types or renamed non-audio files are rejected. | T |
 | NFR-04 | Privacy | The system shall not permanently store original user messages or audio recordings. | Must | After a request is completed, the database, logs and file storage contain no original text or audio. | I/T |
 | NFR-05 | Security | Secrets (database credentials, keys) shall be kept outside the source code and the frontend. | Must | The repository contains only .env.example with placeholders; the application reads secrets from the environment. | I |
@@ -89,3 +89,23 @@ Priority follows the MoSCoW scheme: Must means the requirement is mandatory for 
 | NFR-13 | Compatibility | The frontend shall work in current versions of common browsers. | Should | The main scenarios work in the latest Chrome and one other browser. | T |
 | NFR-14 | Localization | The system shall support the languages confirmed by the language feasibility check. | Should | Each supported language passes the language test set; limitations for other languages are documented. | T/I |
 | NFR-15 | Traceability | Work shall be traceable in Git and YouTrack. | Must | Each task has an owner, acceptance criteria and a deadline; commits reference the task ID. | I |
+
+## 6.4 Prioritized Product Backlog
+
+Items are ordered by priority: Must, Should, Could, Won't (MVP). Current status, sprint and estimates are kept in the [YouTrack board](https://alay-aq.youtrack.cloud/agiles/204-9).
+
+| Order | Backlog item | Requirements | Priority | YouTrack |
+|---|---|---|---|---|
+| 1 | Text assessment with risk level, indicators, explanation and advice | FR-01–FR-06 | Must | ALQ-161, 167, 185, 187, 189 |
+| 2 | ML integration: contract, timeout, outage and invalid reply handling | FR-14–FR-17 | Must | ALQ-161, 171–173 |
+| 3 | Audio upload, validation, transcription and assessment | FR-08–FR-10, FR-12 | Must | ALQ-170, 172, 180, 190 |
+| 4 | Content storage and temporary file cleanup | FR-24, FR-25 | Must | ALQ-166, 170, 194 |
+| 5 | Learn pages and Safety Assistant | FR-18–FR-20 | Must | ALQ-168, 186, 188, 191 |
+| 6 | Documented API, common errors, safe logs, five pages, disclaimer | FR-27–FR-29, FR-31, FR-32 | Must | ALQ-169, 183–191, 195 |
+| 7 | Security, privacy, reliability, explainability and tests | NFR-03–NFR-05, NFR-07, NFR-09, NFR-11, NFR-15 | Must | ALQ-169, 170, 193–195, 200 |
+| 8 | Language handling and supported languages | FR-07, NFR-14 | Should | ALQ-175–177, 182 |
+| 9 | Transcript returned without storage | FR-11 | Should | ALQ-170, 180 |
+| 10 | Official channels and curated news | FR-21, FR-22 | Should | ALQ-168, 184, 191 |
+| 11 | Health check, performance, rate limit, usability, startup and browsers | FR-30, NFR-01, NFR-02, NFR-06, NFR-08, NFR-10, NFR-12, NFR-13 | Should | ALQ-165, 173, 192, 194, 196–198 |
+| 12 | Asynchronous processing of long audio | FR-13 | Could | Only if latency targets are not met |
+| 13 | Automatic news collection; assessment history | FR-23, FR-26 | Could / Won't (MVP) | Outside MVP |

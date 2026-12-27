@@ -1,8 +1,15 @@
 # 9. Datasets and language feasibility (Kazakh, Russian)
 
-Owner: Kissami Shakhnaz. Status: desk research done on 17 December 2026;
-nothing has been downloaded or measured yet. "Verified" below means a
-description page was read, not that the data was inspected.
+Owner: Kissami Shakhnaz. Status: desk research done on 17 December 2026.
+"Verified" below means a description page was read on that date.
+
+**Update, 27 December 2026.** After this research a first dataset was built from
+public sources (2,899 messages after cleaning: 2,152 Russian, 747 Kazakh) and
+both text baselines were measured. Sources: saq-bol 1,566, Common Voice 652,
+tg-spam 444, KazScam draft 76, Telegram Corpus KAZ_RU 70, FraudLens RU 62,
+ALT Gnome Telegram spam 29. The data files stay out of the repository because
+licences differ and saq-bol has none. Results: `src/ml/evaluation/results.md`.
+The sections below describe the state on 17 December.
 
 ## 9.1 Candidate text datasets
 
