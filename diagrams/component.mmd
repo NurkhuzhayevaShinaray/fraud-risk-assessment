@@ -1,50 +1,54 @@
 flowchart TB
-    subgraph FE["Frontend (HTML, CSS, JavaScript)"]
-        direction LR
-        P1["Home"]
-        P2["Fraud Checker"]
-        P3["Results and<br/>Recommendations"]
-        P4["Learn"]
-        P5["Safety Assistant"]
+    subgraph FE["Frontend — HTML, CSS and strict TypeScript"]
+      direction LR
+      P["Home · Fraud Checker · Results<br/>Learn · Safety Assistant"]:::front
+      F["HTTP client, validation, localization<br/>and temporary application state"]:::front
+      P <--> F
     end
 
-    subgraph BE["Backend (Node.js, Express.js, TypeScript)"]
-        direction TB
-        R["REST API routes / controllers"]
-        V["Validation and upload middleware"]
-        AS["Analysis service"]
-        CS["Content service<br/>(Learn)"]
-        SS["Safety guidance service"]
-        NSV["News service"]
-        MC["ML client<br/>(timeout, error mapping)"]
-        DA["Data access layer"]
-        EH["Error handling and logging"]
-        TMP[("Temporary file storage<br/>(deleted after processing)")]
+    subgraph BE["Backend — Node.js, Express and TypeScript"]
+      direction TB
+      R["REST API routes and controllers"]:::back
+      V["Request validation and upload<br/>Zod · Multer"]:::back
+      A["Analysis service<br/>Audio checks, result construction and advice"]:::back
+      T[("Temporary upload<br/>Generated filename; cleanup in finally")]:::storage
+      C["ML HTTP client<br/>Timeouts and response validation"]:::back
+      S["Content services<br/>Learn · Safety Assistant · News"]:::back
+      D["Data access layer"]:::back
+      E["Common error handling<br/>Privacy-preserving operational logs"]:::back
+
+      R --> V --> A --> C
+      V -. "Temporary file" .-> T
+      A -. "Read and validate audio" .-> T
+      R -. "Delete upload" .-> T
+      R --> S --> D
+      R -.-> E
+      C -.-> E
     end
 
-    subgraph ML["ML service (Python)"]
-        direction LR
-        STT["Speech-to-text"]
-        TC["Text analysis"]
-        RA["Risk assessment"]
-        STT --> TC --> RA
+    subgraph ML["ML service — Python, FastAPI"]
+      direction TB
+      I["HTTP analysis endpoints"]:::ml
+      STT["Speech-to-text<br/>For audio only"]:::ml
+      N["Text analysis and risk assessment"]:::ml
+      X[("Temporary ML audio copy<br/>Cleanup in finally")]:::storage
+
+      I -->|"Text"| N
+      I -->|"Audio"| STT --> N
+      I -. "Temporary audio" .-> X
+      STT -. "Cleanup after transcription" .-> X
     end
+    DB[("PostgreSQL<br/>Curated educational content, safety steps and news")]:::db
 
-    DB[("PostgreSQL")]
-    NEWS["Verified news sources"]
+    F <-->|"REST: JSON or multipart/form-data"| R
+    C <-->|"HTTP: JSON or multipart/form-data"| I
+    D <-->|"SQL"| DB
 
-    FE -->|"HTTP: JSON, multipart/form-data"| R
-    R --> V
-    V --> AS
-    V --> CS
-    V --> SS
-    R --> NSV
-    AS --> TMP
-    AS --> MC
-    MC -->|"HTTP: JSON contract"| ML
-    CS --> DA
-    SS --> DA
-    NSV --> DA
-    DA --> DB
-    NSV -->|"HTTP"| NEWS
-    R -.-> EH
+    classDef front fill:#e8f0fe,stroke:#3567a8,color:#132d4b,stroke-width:1.3px
+    classDef back fill:#e5f4ef,stroke:#177c69,color:#123c35,stroke-width:1.3px
+    classDef ml fill:#eeeaf8,stroke:#7760a6,color:#342b4f,stroke-width:1.3px
+    classDef storage fill:#fff4e2,stroke:#b77929,color:#573610,stroke-width:1.3px
+    classDef db fill:#f5f6f8,stroke:#798695,color:#25384b,stroke-width:1.3px
+    style FE fill:#f8fbff,stroke:#3567a8
+    style BE fill:#f7fbfa,stroke:#177c69
+    style ML fill:#fbf9ff,stroke:#7760a6

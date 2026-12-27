@@ -1,0 +1,38 @@
+erDiagram
+    SAFETY_SCENARIO ||--o{ SAFETY_STEP : contains
+
+    FRAUD_TECHNIQUE {
+        integer id PK
+        text category
+        text title
+        text summary
+        text_array warning_signs "PostgreSQL text array"
+        text_array prevention "PostgreSQL text array"
+        text language
+    }
+
+    SAFETY_SCENARIO {
+        integer id PK
+        text code
+        text title
+        text description
+        text language
+    }
+
+    SAFETY_STEP {
+        integer id PK
+        integer scenario_id FK
+        integer step_order
+        text text
+        text official_channel
+    }
+
+    NEWS_ITEM {
+        integer id PK
+        text title
+        text source_name
+        text url UK
+        timestamptz published_at
+        text language
+        timestamptz fetched_at
+    }
