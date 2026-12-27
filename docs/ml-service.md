@@ -116,7 +116,7 @@ validated on real data and must be tuned on a validation set (8.7).
 
 ## 8.6 Verification
 
-`cd src/ml && python -m pytest tests` runs 59 tests: rule detection for 11
+`cd src/ml && python -m pytest tests` runs 69 tests: rule detection for 11
 fraud messages in ru/kk/en, 9 legitimate messages that must stay low
 (including OTP messages and warnings), contract fields, error format, audio
 validation and temporary-file cleanup (with a fake transcriber), and the

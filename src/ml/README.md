@@ -9,7 +9,7 @@ Fraud risk assessment for text and speech (Russian, Kazakh). Full description:
 cd src/ml
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m pytest tests                    # 59 tests
+python -m pytest tests                    # 69 tests
 uvicorn service.main:app --port 8000      # ML service for the backend
 ```
 

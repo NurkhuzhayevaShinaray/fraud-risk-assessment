@@ -119,3 +119,14 @@ def test_new_scam_patterns(text, expected):
 ])
 def test_ordinary_messages_stay_low(text):
     assert analyze_text(text)["risk_level"] == "low"
+
+
+@pytest.mark.parametrize("word", ["құпия сөзді", "құпиясөзді"])
+def test_kazakh_password_request_with_and_without_space(word):
+    r = analyze_text(f"Сіз лотерея ұтып алдыңыз! Ақшаны алу үшін {word} айтыңыз!")
+    assert "request_for_sensitive_information" in r["indicators"]
+    assert r["risk_level"] == "high"
+
+
+def test_kazakh_password_warning_stays_low():
+    assert analyze_text("Құпиясөзді ешкімге айтпаңыз")["risk_level"] == "low"
